@@ -346,11 +346,13 @@ public class RiderFrame extends javax.swing.JFrame {
         pnlTable.setBackground(new java.awt.Color(255, 255, 255));
         pnlTable.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 230, 237)));
         pnlTable.setPreferredSize(new java.awt.Dimension(1035, 285));
+        pnlTable.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblTableTitle.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lblTableTitle.setForeground(new java.awt.Color(35, 45, 60));
         lblTableTitle.setText("Registered Riders");
         lblTableTitle.setPreferredSize(new java.awt.Dimension(300, 25));
+        pnlTable.add(lblTableTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 331, -1, -1));
 
         tblRiders.setBackground(java.awt.Color.white);
         tblRiders.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
@@ -372,35 +374,15 @@ public class RiderFrame extends javax.swing.JFrame {
         tblRiders.setShowHorizontalLines(true);
         tblRiders.setShowVerticalLines(true);
         jScrollPane1.setViewportView(tblRiders);
+        tblRiders.getAccessibleContext().setAccessibleParent(pnlTable);
+
+        pnlTable.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 67, 995, 210));
 
         lblTblTitle.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lblTblTitle.setForeground(new java.awt.Color(35, 45, 60));
         lblTblTitle.setText("Registered Riders");
         lblTblTitle.setPreferredSize(new java.awt.Dimension(250, 25));
-
-        javax.swing.GroupLayout pnlTableLayout = new javax.swing.GroupLayout(pnlTable);
-        pnlTable.setLayout(pnlTableLayout);
-        pnlTableLayout.setHorizontalGroup(
-            pnlTableLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlTableLayout.createSequentialGroup()
-                .addGap(21, 21, 21)
-                .addGroup(pnlTableLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 145, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 995, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblTableTitle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(17, Short.MAX_VALUE))
-        );
-        pnlTableLayout.setVerticalGroup(
-            pnlTableLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(pnlTableLayout.createSequentialGroup()
-                .addGap(23, 23, 23)
-                .addComponent(lblTblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(54, 54, 54)
-                .addComponent(lblTableTitle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
+        pnlTable.add(lblTblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 24, 145, -1));
 
         pnlMain.add(pnlTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 400, -1, -1));
 
