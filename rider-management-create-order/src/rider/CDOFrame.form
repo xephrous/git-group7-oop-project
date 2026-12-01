@@ -874,7 +874,7 @@
           </Properties>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-              <AbsoluteConstraints x="822" y="255" width="260" height="350"/>
+              <AbsoluteConstraints x="822" y="255" width="260" height="330"/>
             </Constraint>
           </Constraints>
 
@@ -935,7 +935,7 @@
                           <Component id="btnCreateOrder" alignment="3" min="-2" pref="45" max="-2" attributes="0"/>
                           <Component id="btnCreateOrder1" alignment="3" min="-2" pref="45" max="-2" attributes="0"/>
                       </Group>
-                      <EmptySpace pref="62" max="32767" attributes="0"/>
+                      <EmptySpace pref="43" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>

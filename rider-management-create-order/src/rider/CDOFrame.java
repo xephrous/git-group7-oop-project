@@ -492,10 +492,10 @@ public class CDOFrame extends javax.swing.JFrame {
                 .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCreateOrder, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCreateOrder1, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(62, Short.MAX_VALUE))
+                .addContainerGap(43, Short.MAX_VALUE))
         );
 
-        pnlMain.add(pnlSummary, new org.netbeans.lib.awtextra.AbsoluteConstraints(822, 255, 260, 350));
+        pnlMain.add(pnlSummary, new org.netbeans.lib.awtextra.AbsoluteConstraints(822, 255, 260, 330));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
