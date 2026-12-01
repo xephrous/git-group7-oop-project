@@ -67,7 +67,6 @@ public class RiderFrame extends javax.swing.JFrame {
         lblTblTitle = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(1366, 729));
         setResizable(false);
         setSize(new java.awt.Dimension(1366, 729));
 
