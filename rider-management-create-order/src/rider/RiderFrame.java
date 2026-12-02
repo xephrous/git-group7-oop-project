@@ -22,6 +22,18 @@ public class RiderFrame extends javax.swing.JFrame {
         setSize(1366, 768);
         setLocationRelativeTo(null);
         setResizable(false);
+        
+//         Connect Rider Management functions to the JFrame.
+        new RiderMain(
+            txtRiderName,
+            txtContactNum,
+            txtMaxOrders,
+            tblRiders,
+            btnAdd,
+            btnEdit,
+            btnDelete,
+            btnClear
+        );
     }
 
     /**
@@ -114,6 +126,11 @@ public class RiderFrame extends javax.swing.JFrame {
         dashboardbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         dashboardbutton1.setOpaque(true);
         dashboardbutton1.setPreferredSize(new java.awt.Dimension(210, 43));
+        dashboardbutton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                dashboardbutton1ActionPerformed(evt);
+            }
+        });
         pnlSidebar.add(dashboardbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, -1, -1));
 
         logoutbutton.setBackground(new java.awt.Color(23, 36, 58));
@@ -224,7 +241,7 @@ public class RiderFrame extends javax.swing.JFrame {
         pnlForm.setPreferredSize(new java.awt.Dimension(1035, 190));
         pnlForm.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblRiderName.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblRiderName.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblRiderName.setForeground(new java.awt.Color(65, 75, 90));
         lblRiderName.setText("Rider Name");
         lblRiderName.setPreferredSize(new java.awt.Dimension(150, 25));
@@ -242,7 +259,7 @@ public class RiderFrame extends javax.swing.JFrame {
         });
         pnlForm.add(txtRiderName, new org.netbeans.lib.awtextra.AbsoluteConstraints(19, 90, -1, -1));
 
-        lblContactNum.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblContactNum.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblContactNum.setForeground(new java.awt.Color(65, 75, 90));
         lblContactNum.setText("Contact Number");
         lblContactNum.setPreferredSize(new java.awt.Dimension(180, 25));
@@ -260,7 +277,7 @@ public class RiderFrame extends javax.swing.JFrame {
         });
         pnlForm.add(txtContactNum, new org.netbeans.lib.awtextra.AbsoluteConstraints(343, 90, -1, -1));
 
-        lblMaxOrders.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblMaxOrders.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblMaxOrders.setForeground(new java.awt.Color(65, 75, 90));
         lblMaxOrders.setText("Maximum Active Orders");
         lblMaxOrders.setPreferredSize(new java.awt.Dimension(180, 25));
@@ -454,6 +471,10 @@ public class RiderFrame extends javax.swing.JFrame {
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnClearActionPerformed
+
+    private void dashboardbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dashboardbutton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dashboardbutton1ActionPerformed
 
     /**
      * @param args the command line arguments

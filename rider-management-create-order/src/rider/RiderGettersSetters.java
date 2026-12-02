@@ -2,13 +2,13 @@ package rider;
 
 public class RiderGettersSetters {
 
-    private int riderId;
+    private String riderId;   //for the RID-000 ID
     private String riderName;
     private String contactNum;
     private int maxOrders;
     private String status;
 
-    public RiderGettersSetters(int riderId, String name, String contactNum, int maxOrders, String status) {
+    public RiderGettersSetters(String riderId, String name, String contactNum, int maxOrders, String status) {
         this.riderId = riderId;
         this.riderName = name;
         this.contactNum = contactNum;
@@ -16,11 +16,11 @@ public class RiderGettersSetters {
         this.status = status;
     }
 
-    public int getRiderId() {
+    public String getRiderId() {
         return riderId;
     }
 
-    public void setRiderId(int riderId) {
+    public void setRiderId(String riderId) {
         this.riderId = riderId;
     }
 
