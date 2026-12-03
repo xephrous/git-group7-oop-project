@@ -249,7 +249,7 @@ public class Dashboard extends javax.swing.JFrame {
         lblRiderName1.setForeground(new java.awt.Color(102, 102, 102));
         lblRiderName1.setText("Total Delivered Sales");
         lblRiderName1.setPreferredSize(new java.awt.Dimension(150, 25));
-        pnlForm1.add(lblRiderName1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 120, -1));
+        pnlForm1.add(lblRiderName1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 140, -1));
 
         pnlForm2.setBackground(java.awt.Color.white);
         pnlForm2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 230, 237)));
