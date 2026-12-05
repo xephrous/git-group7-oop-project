@@ -614,7 +614,7 @@ public class CDOMain {
         java.awt.EventQueue.invokeLater(() -> {
 
             //initialize the Food Management product list
-            new FoodManagement();
+            new UpdateUIFoodManagement();
 
             //open the Create Delivery Order window
             new CDOFrame().setVisible(true);
