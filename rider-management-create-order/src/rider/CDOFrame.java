@@ -1,7 +1,4 @@
 package rider;
-
-
-
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
@@ -16,12 +13,31 @@ public class CDOFrame extends javax.swing.JFrame {
     /**
      * Creates new form RiderFrame
      */
+    
     public CDOFrame() {
         initComponents();
-        
+
+        // Connect the CDO Frame to its main functions.
+        new CDOMain(
+            txtCustomerName,
+            txtContactNum1,
+            txtAddress,
+            cmbProduct,
+            txtQuantity,
+            btnAddItem,
+            tblItems,
+            tblRiders,
+            btnSelectRider,
+            btnCreateOrder,
+            btnCreateOrder1,
+            lblTotalItems,
+            lblShippingFee1,
+            lblTotalAmount
+        );
+
         setSize(1366, 768);
         setLocationRelativeTo(null);
-        setResizable(false);
+        setResizable(true);
     }
 
     /**
@@ -254,6 +270,7 @@ public class CDOFrame extends javax.swing.JFrame {
         txtCustomerName.setForeground(new java.awt.Color(50, 60, 78));
         txtCustomerName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(210, 218, 228)));
         txtCustomerName.setPreferredSize(new java.awt.Dimension(328, 35));
+        txtCustomerName.setSelectedTextColor(new java.awt.Color(0, 0, 0));
         pnlCustomer.add(txtCustomerName, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 67, -1, -1));
 
         txtContactNum1.setBackground(java.awt.Color.white);
@@ -285,7 +302,7 @@ public class CDOFrame extends javax.swing.JFrame {
         pnlItems.add(lblProduct, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 38, 200, 18));
 
         cmbProduct.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
-        cmbProduct.setForeground(java.awt.Color.white);
+        cmbProduct.setForeground(java.awt.Color.black);
         cmbProduct.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Product" }));
         cmbProduct.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -304,6 +321,7 @@ public class CDOFrame extends javax.swing.JFrame {
         txtQuantity.setForeground(new java.awt.Color(50, 60, 78));
         txtQuantity.setText("1");
         txtQuantity.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 230, 239)));
+        txtQuantity.setSelectedTextColor(new java.awt.Color(0, 0, 0));
         pnlItems.add(txtQuantity, new org.netbeans.lib.awtextra.AbsoluteConstraints(515, 57, 110, 30));
 
         tblItems.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N

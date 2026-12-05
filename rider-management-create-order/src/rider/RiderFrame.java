@@ -21,7 +21,7 @@ public class RiderFrame extends javax.swing.JFrame {
         
         setSize(1366, 768);
         setLocationRelativeTo(null);
-        setResizable(false);
+        setResizable(true);
         
 //         Connect Rider Management functions to the JFrame.
         new RiderMain(

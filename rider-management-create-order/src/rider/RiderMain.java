@@ -69,7 +69,7 @@ public class RiderMain{
         riderHashMap = new HashMap<String, RiderGettersSetters>();
 
         //can edit the custom text files later for testing
-        riderFile = Paths.get("1RidersTest.txt");     //will edit the txt name later
+        riderFile = Paths.get("RidersInformation.txt");     //will edit the txt name later
 
         //start rider ID at 1 before checking the saved records
         nextRiderId = 1;
@@ -467,9 +467,12 @@ public class RiderMain{
         }
     }
 
-    //removes char that could break the text file format
+
+    // Removes characters that could break the text file format
     private String cleanValue(String value) {
-        return "";    //added a message later
+        return value.replace("|", " ")
+                    .replace("\n", " ")
+                    .replace("\r", " ");
     }
 
     //clears the form like clear button

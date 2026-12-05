@@ -2,21 +2,22 @@ package rider;
 
 import java.util.ArrayList;
 
-//stores the item and its order
+//stores the complete delivery order information
 public class CDOGettersSetters {
 
     private String orderId;
     private String customerName;
     private String contactNumber;
     private String deliveryAddress;
-    private int riderId;
+    private String riderId;
     private String orderDateTime;
     private double subtotal;
     private double shippingFee;
     private double totalAmount;
     private ArrayList<OrderItem> items;
 
-    public CDOGettersSetters(String orderId, String customerName, String contactNumber, String deliveryAddress, int riderId,
+    public CDOGettersSetters(String orderId, String customerName,
+            String contactNumber, String deliveryAddress, String riderId,
             String orderDateTime, double subtotal, double shippingFee,
             double totalAmount, ArrayList<OrderItem> items) {
 
@@ -64,11 +65,12 @@ public class CDOGettersSetters {
         this.deliveryAddress = deliveryAddress;
     }
 
-    public int getRiderId() {
+    //rider IDs use String because their format is RID-001, RID-002, etc...
+    public String getRiderId() {
         return riderId;
     }
 
-    public void setRiderId(int riderId) {
+    public void setRiderId(String riderId) {
         this.riderId = riderId;
     }
 
@@ -112,8 +114,7 @@ public class CDOGettersSetters {
         this.items = new ArrayList<OrderItem>(items);
     }
 
-    
-    //one item inside the delivery order
+    //stores one product inside the delivery order
     public static class OrderItem {
 
         private String productId;
@@ -122,7 +123,9 @@ public class CDOGettersSetters {
         private int quantity;
         private double itemSubtotal;
 
-        public OrderItem(String productId, String productName, double unitPrice, int quantity) {
+        public OrderItem(String productId, String productName,
+                double unitPrice, int quantity) {
+
             this.productId = productId;
             this.productName = productName;
             this.unitPrice = unitPrice;
