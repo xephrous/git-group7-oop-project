@@ -54,6 +54,7 @@ public class Dashboard extends javax.swing.JFrame {
         lblRiderName5 = new javax.swing.JLabel();
         pnlForm6 = new javax.swing.JPanel();
         lblRiderName6 = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -103,6 +104,11 @@ public class Dashboard extends javax.swing.JFrame {
         ridermanagementbutton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         ridermanagementbutton.setOpaque(true);
         ridermanagementbutton.setPreferredSize(new java.awt.Dimension(210, 43));
+        ridermanagementbutton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ridermanagementbuttonActionPerformed(evt);
+            }
+        });
         pnlSidebar.add(ridermanagementbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, -1, -1));
 
         logoutbutton.setBackground(new java.awt.Color(23, 36, 58));
@@ -318,6 +324,17 @@ public class Dashboard extends javax.swing.JFrame {
 
         pnlMain.add(pnlForm5, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 170, 240, 110));
 
+        jButton1.setBackground(new java.awt.Color(40, 91, 145));
+        jButton1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
+        jButton1.setText("+ Create New Order");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+        pnlMain.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(880, 100, 170, 40));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -356,12 +373,29 @@ public class Dashboard extends javax.swing.JFrame {
     }//GEN-LAST:event_foodmanagementbutton2ActionPerformed
 
     private void createdeliverybutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createdeliverybutton1ActionPerformed
-        // TODO add your handling code here:
+        CDOFrame cdo = new CDOFrame();
+        cdo.setVisible(true);
+        
+        this.dispose(); 
     }//GEN-LAST:event_createdeliverybutton1ActionPerformed
 
     private void deliveryrecordsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deliveryrecordsbutton1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_deliveryrecordsbutton1ActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        CDOFrame cdo = new CDOFrame();
+        cdo.setVisible(true);
+        
+        this.dispose(); 
+    }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void ridermanagementbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ridermanagementbuttonActionPerformed
+        RiderFrame frame = new RiderFrame();
+        frame.setVisible(true);
+        
+        this.dispose();
+    }//GEN-LAST:event_ridermanagementbuttonActionPerformed
 
     /**
      * @param args the command line arguments
@@ -406,6 +440,7 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JButton dashboardbutton;
     private javax.swing.JButton deliveryrecordsbutton1;
     private javax.swing.JButton foodmanagementbutton2;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel lblHeaderTitle;
     private javax.swing.JLabel lblPageDesc;
     private javax.swing.JLabel lblPageTitle;
