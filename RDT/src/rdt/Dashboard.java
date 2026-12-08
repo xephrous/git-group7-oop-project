@@ -1,23 +1,10 @@
 package rdt;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.HashMap;
-import java.util.List;
-import javax.swing.table.DefaultTableModel;
-
 public class Dashboard extends javax.swing.JFrame {
 
     /**
      * Creates new form RiderFrame
      */
-    private HashMap<String, String> riderNames = new HashMap<>();
-    private HashMap<String, String> orderStatuses = new HashMap<>();
-
-    private HashMap<String, Integer> statusCounts = new HashMap<>();
-
     public Dashboard() {
         initComponents();
         DashboardMain dashboardMain = new DashboardMain(
