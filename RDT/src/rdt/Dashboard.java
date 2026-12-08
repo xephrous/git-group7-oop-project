@@ -1,13 +1,39 @@
 package rdt;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.HashMap;
+import java.util.List;
+import javax.swing.table.DefaultTableModel;
+
 public class Dashboard extends javax.swing.JFrame {
 
     /**
      * Creates new form RiderFrame
      */
+    private HashMap<String, String> riderNames = new HashMap<>();
+    private HashMap<String, String> orderStatuses = new HashMap<>();
+
+    private HashMap<String, Integer> statusCounts = new HashMap<>();
+
     public Dashboard() {
         initComponents();
-        
+        DashboardMain dashboardMain = new DashboardMain(
+                lblTotalOrdersValue,
+                lblPreparingValue,
+                lblOutForDeliveryValue,
+                lblDeliveredValue,
+                lblSalesValue,
+                lblPreparingStatus,
+                lblOutForDeliveryStatus,
+                lblDeliveredStatus,
+                tblRecentOrders,
+                jScrollPane1,
+                pnlTable
+        );
+
         setSize(1366, 768);
         setLocationRelativeTo(null);
         setResizable(false);
@@ -39,21 +65,38 @@ public class Dashboard extends javax.swing.JFrame {
         lblPageDesc = new javax.swing.JLabel();
         pnlForm = new javax.swing.JPanel();
         lblRiderName = new javax.swing.JLabel();
+        lblDeliveredValue = new javax.swing.JLabel();
         pnlTable = new javax.swing.JPanel();
         lblTableTitle = new javax.swing.JLabel();
         lblTblTitle = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblRecentOrders = new javax.swing.JTable();
         pnlForm1 = new javax.swing.JPanel();
         lblRiderName1 = new javax.swing.JLabel();
         pnlForm2 = new javax.swing.JPanel();
         lblRiderName2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        lblPreparingStatus = new javax.swing.JLabel();
+        lblOutForDeliveryStatus = new javax.swing.JLabel();
+        lblDeliveredStatus = new javax.swing.JLabel();
         pnlForm3 = new javax.swing.JPanel();
         lblRiderName3 = new javax.swing.JLabel();
+        lblPreparingValue = new javax.swing.JLabel();
         pnlForm4 = new javax.swing.JPanel();
         lblRiderName4 = new javax.swing.JLabel();
+        lblOutForDeliveryValue = new javax.swing.JLabel();
         pnlForm5 = new javax.swing.JPanel();
         lblRiderName5 = new javax.swing.JLabel();
         pnlForm6 = new javax.swing.JPanel();
         lblRiderName6 = new javax.swing.JLabel();
+        lblTotalOrdersValue = new javax.swing.JLabel();
+        pnlForm7 = new javax.swing.JPanel();
+        lblRiderName7 = new javax.swing.JLabel();
+        pnlForm8 = new javax.swing.JPanel();
+        lblRiderName8 = new javax.swing.JLabel();
+        lblSalesValue = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -224,6 +267,10 @@ public class Dashboard extends javax.swing.JFrame {
         lblRiderName.setPreferredSize(new java.awt.Dimension(150, 25));
         pnlForm.add(lblRiderName, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 74, -1));
 
+        lblDeliveredValue.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblDeliveredValue.setForeground(new java.awt.Color(0, 0, 0));
+        pnlForm.add(lblDeliveredValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 200, 70));
+
         pnlMain.add(pnlForm, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 170, 240, 110));
 
         pnlTable.setBackground(new java.awt.Color(255, 255, 255));
@@ -243,6 +290,23 @@ public class Dashboard extends javax.swing.JFrame {
         lblTblTitle.setPreferredSize(new java.awt.Dimension(250, 25));
         pnlTable.add(lblTblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 180, -1));
 
+        tblRecentOrders.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        tblRecentOrders.setForeground(new java.awt.Color(102, 102, 102));
+        tblRecentOrders.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(tblRecentOrders);
+
+        pnlTable.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 41, 1010, 220));
+
         pnlMain.add(pnlTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 435, -1, 270));
 
         pnlForm1.setBackground(java.awt.Color.white);
@@ -252,9 +316,9 @@ public class Dashboard extends javax.swing.JFrame {
 
         lblRiderName1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         lblRiderName1.setForeground(new java.awt.Color(102, 102, 102));
-        lblRiderName1.setText("Total Delivered Sales");
+        lblRiderName1.setText("Delivery Status Destribution");
         lblRiderName1.setPreferredSize(new java.awt.Dimension(150, 25));
-        pnlForm1.add(lblRiderName1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 140, -1));
+        pnlForm1.add(lblRiderName1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 170, -1));
 
         pnlForm2.setBackground(java.awt.Color.white);
         pnlForm2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 230, 237)));
@@ -269,7 +333,37 @@ public class Dashboard extends javax.swing.JFrame {
 
         pnlForm1.add(pnlForm2, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 190, 280, 110));
 
-        pnlMain.add(pnlForm1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 300, 1030, 110));
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel3.setText("Out for Delivery:");
+        pnlForm1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 100, 20));
+
+        jLabel4.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel4.setText("Delivered:");
+        pnlForm1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, 100, 20));
+
+        jLabel5.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel5.setText("Preparing:");
+        pnlForm1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 100, 20));
+
+        lblPreparingStatus.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblPreparingStatus.setForeground(new java.awt.Color(0, 0, 0));
+        lblPreparingStatus.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        pnlForm1.add(lblPreparingStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 30, 130, 20));
+
+        lblOutForDeliveryStatus.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblOutForDeliveryStatus.setForeground(new java.awt.Color(0, 0, 0));
+        lblOutForDeliveryStatus.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        pnlForm1.add(lblOutForDeliveryStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 60, 130, 20));
+
+        lblDeliveredStatus.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblDeliveredStatus.setForeground(new java.awt.Color(0, 0, 0));
+        lblDeliveredStatus.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        pnlForm1.add(lblDeliveredStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 90, 130, 20));
+
+        pnlMain.add(pnlForm1, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 300, 500, 120));
 
         pnlForm3.setBackground(java.awt.Color.white);
         pnlForm3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 230, 237)));
@@ -281,6 +375,10 @@ public class Dashboard extends javax.swing.JFrame {
         lblRiderName3.setText("Preparing");
         lblRiderName3.setPreferredSize(new java.awt.Dimension(150, 25));
         pnlForm3.add(lblRiderName3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 74, -1));
+
+        lblPreparingValue.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblPreparingValue.setForeground(new java.awt.Color(0, 0, 0));
+        pnlForm3.add(lblPreparingValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 200, 70));
 
         pnlMain.add(pnlForm3, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 170, 240, 110));
 
@@ -294,6 +392,10 @@ public class Dashboard extends javax.swing.JFrame {
         lblRiderName4.setText("Out for Delivery");
         lblRiderName4.setPreferredSize(new java.awt.Dimension(150, 25));
         pnlForm4.add(lblRiderName4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 90, -1));
+
+        lblOutForDeliveryValue.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblOutForDeliveryValue.setForeground(new java.awt.Color(0, 0, 0));
+        pnlForm4.add(lblOutForDeliveryValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 200, 70));
 
         pnlMain.add(pnlForm4, new org.netbeans.lib.awtextra.AbsoluteConstraints(570, 170, 240, 110));
 
@@ -321,7 +423,41 @@ public class Dashboard extends javax.swing.JFrame {
 
         pnlForm5.add(pnlForm6, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 190, 280, 110));
 
+        lblTotalOrdersValue.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblTotalOrdersValue.setForeground(new java.awt.Color(0, 0, 0));
+        pnlForm5.add(lblTotalOrdersValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 200, 70));
+
         pnlMain.add(pnlForm5, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 170, 240, 110));
+
+        pnlForm7.setBackground(java.awt.Color.white);
+        pnlForm7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 230, 237)));
+        pnlForm7.setPreferredSize(new java.awt.Dimension(1035, 190));
+        pnlForm7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblRiderName7.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblRiderName7.setForeground(new java.awt.Color(102, 102, 102));
+        lblRiderName7.setText("Total Delivered Sales");
+        lblRiderName7.setPreferredSize(new java.awt.Dimension(150, 25));
+        pnlForm7.add(lblRiderName7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 140, -1));
+
+        pnlForm8.setBackground(java.awt.Color.white);
+        pnlForm8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 230, 237)));
+        pnlForm8.setPreferredSize(new java.awt.Dimension(1035, 190));
+        pnlForm8.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblRiderName8.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblRiderName8.setForeground(new java.awt.Color(153, 153, 153));
+        lblRiderName8.setText("Total Orders");
+        lblRiderName8.setPreferredSize(new java.awt.Dimension(150, 25));
+        pnlForm8.add(lblRiderName8, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 74, -1));
+
+        pnlForm7.add(pnlForm8, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 190, 280, 110));
+
+        lblSalesValue.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblSalesValue.setForeground(new java.awt.Color(0, 0, 0));
+        pnlForm7.add(lblSalesValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 460, 60));
+
+        pnlMain.add(pnlForm7, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 300, 500, 120));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -350,31 +486,37 @@ public class Dashboard extends javax.swing.JFrame {
     }//GEN-LAST:event_dashboardbuttonActionPerformed
 
     private void logoutbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutbuttonActionPerformed
-         Login lg = new Login();
-            lg.setVisible(true);
+        Login lg = new Login();
+        lg.setVisible(true);
 
-            this.dispose();
+        this.dispose();
     }//GEN-LAST:event_logoutbuttonActionPerformed
 
     private void foodmanagementbutton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_foodmanagementbutton2ActionPerformed
-        // TODO add your handling code here:
+        FoodManagement foodmanage = new FoodManagement();
+        foodmanage.setVisible(true);
+
+        this.dispose();
     }//GEN-LAST:event_foodmanagementbutton2ActionPerformed
 
     private void createdeliverybutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createdeliverybutton1ActionPerformed
         CDOFrame cdo = new CDOFrame();
         cdo.setVisible(true);
-        
-        this.dispose(); 
+
+        this.dispose();
     }//GEN-LAST:event_createdeliverybutton1ActionPerformed
 
     private void deliveryrecordsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deliveryrecordsbutton1ActionPerformed
-        // TODO add your handling code here:
+        DeliveryRecords records = new DeliveryRecords();
+        records.setVisible(true);
+
+        this.dispose();
     }//GEN-LAST:event_deliveryrecordsbutton1ActionPerformed
 
     private void ridermanagementbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ridermanagementbuttonActionPerformed
         RiderFrame frame = new RiderFrame();
         frame.setVisible(true);
-        
+
         this.dispose();
     }//GEN-LAST:event_ridermanagementbuttonActionPerformed
 
@@ -421,9 +563,19 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JButton dashboardbutton;
     private javax.swing.JButton deliveryrecordsbutton1;
     private javax.swing.JButton foodmanagementbutton2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblDeliveredStatus;
+    private javax.swing.JLabel lblDeliveredValue;
     private javax.swing.JLabel lblHeaderTitle;
+    private javax.swing.JLabel lblOutForDeliveryStatus;
+    private javax.swing.JLabel lblOutForDeliveryValue;
     private javax.swing.JLabel lblPageDesc;
     private javax.swing.JLabel lblPageTitle;
+    private javax.swing.JLabel lblPreparingStatus;
+    private javax.swing.JLabel lblPreparingValue;
     private javax.swing.JLabel lblRiderName;
     private javax.swing.JLabel lblRiderName1;
     private javax.swing.JLabel lblRiderName2;
@@ -431,8 +583,12 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JLabel lblRiderName4;
     private javax.swing.JLabel lblRiderName5;
     private javax.swing.JLabel lblRiderName6;
+    private javax.swing.JLabel lblRiderName7;
+    private javax.swing.JLabel lblRiderName8;
+    private javax.swing.JLabel lblSalesValue;
     private javax.swing.JLabel lblTableTitle;
     private javax.swing.JLabel lblTblTitle;
+    private javax.swing.JLabel lblTotalOrdersValue;
     private javax.swing.JLabel lblUser;
     private javax.swing.JButton logoutbutton;
     private javax.swing.JPanel pnlForm;
@@ -442,10 +598,13 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JPanel pnlForm4;
     private javax.swing.JPanel pnlForm5;
     private javax.swing.JPanel pnlForm6;
+    private javax.swing.JPanel pnlForm7;
+    private javax.swing.JPanel pnlForm8;
     private javax.swing.JPanel pnlHeader;
     private javax.swing.JPanel pnlMain;
     private javax.swing.JPanel pnlSidebar;
     private javax.swing.JPanel pnlTable;
     private javax.swing.JButton ridermanagementbutton;
+    private javax.swing.JTable tblRecentOrders;
     // End of variables declaration//GEN-END:variables
 }
