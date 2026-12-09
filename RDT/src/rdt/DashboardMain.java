@@ -99,7 +99,6 @@ public class DashboardMain {
         statusCounts.put("Preparing", 0);
         statusCounts.put("Out for Delivery", 0);
         statusCounts.put("Delivered", 0);
-        statusCounts.put("Cancelled", 0);
 
         try {
 
