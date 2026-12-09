@@ -15,6 +15,7 @@ public class CustomerReceipt extends javax.swing.JFrame {
      */
     public CustomerReceipt() {
     initComponents();
+    setTitle("Delivery Receipt");
     //close only the receipt window, not the entire application
     setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
     setLocationRelativeTo(null);     //center the receipt window
@@ -30,7 +31,7 @@ public class CustomerReceipt extends javax.swing.JFrame {
             lblTime,
             txtItems,
             lblSubtotal,
-            lblShippingFee,
+            lblDeliveryFee,
             lblTotal,
             lblReceiptStatus,
             btnPrintReceipt,
@@ -75,7 +76,7 @@ public class CustomerReceipt extends javax.swing.JFrame {
         btnPrintReceipt = new javax.swing.JButton();
         btnClose = new javax.swing.JButton();
         lblTotal = new javax.swing.JLabel();
-        lblShippingFee = new javax.swing.JLabel();
+        lblDeliveryFee = new javax.swing.JLabel();
         lblSubtotal = new javax.swing.JLabel();
         lblTime = new javax.swing.JLabel();
         lblDate = new javax.swing.JLabel();
@@ -92,7 +93,7 @@ public class CustomerReceipt extends javax.swing.JFrame {
 
         lblRestaurant.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lblRestaurant.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblRestaurant.setText("Restaurant Delivery Tracker");
+        lblRestaurant.setText("TITIKMAN RESTAURANT");
 
         lblReceiptTitle.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         lblReceiptTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -136,7 +137,7 @@ public class CustomerReceipt extends javax.swing.JFrame {
 
         jLabel9.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        jLabel9.setText("Shipping Fee:");
+        jLabel9.setText("Delivery Fee:");
 
         jLabel10.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel10.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -178,9 +179,9 @@ public class CustomerReceipt extends javax.swing.JFrame {
         lblTotal.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblTotal.setText("₱0.00");
 
-        lblShippingFee.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
-        lblShippingFee.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblShippingFee.setText("₱50.00");
+        lblDeliveryFee.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        lblDeliveryFee.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblDeliveryFee.setText("₱50.00");
 
         lblSubtotal.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         lblSubtotal.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
@@ -188,11 +189,11 @@ public class CustomerReceipt extends javax.swing.JFrame {
 
         lblTime.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblTime.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblTime.setText("00:00");
+        lblTime.setText("HH:mm:ss");
 
         lblDate.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblDate.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblDate.setText("yyyy-MM-dd");
+        lblDate.setText("dd-MM-yyyy");
 
         lblRiderName.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblRiderName.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
@@ -230,7 +231,7 @@ public class CustomerReceipt extends javax.swing.JFrame {
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlReceiptLayout.createSequentialGroup()
                                 .addComponent(jLabel9)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(lblShippingFee, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addComponent(lblDeliveryFee, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlReceiptLayout.createSequentialGroup()
                                 .addComponent(jLabel8)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -306,7 +307,7 @@ public class CustomerReceipt extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(pnlReceiptLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblShippingFee, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblDeliveryFee, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jSeparator4, javax.swing.GroupLayout.PREFERRED_SIZE, 2, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -408,13 +409,13 @@ public class CustomerReceipt extends javax.swing.JFrame {
     private javax.swing.JLabel jlabel1;
     private javax.swing.JLabel lblCustomerName;
     private javax.swing.JLabel lblDate;
+    private javax.swing.JLabel lblDeliveryFee;
     private javax.swing.JLabel lblID;
     private javax.swing.JLabel lblOrderedItems;
     private javax.swing.JLabel lblReceiptStatus;
     private javax.swing.JLabel lblReceiptTitle;
     private javax.swing.JLabel lblRestaurant;
     private javax.swing.JLabel lblRiderName;
-    private javax.swing.JLabel lblShippingFee;
     private javax.swing.JLabel lblSubtotal;
     private javax.swing.JLabel lblTime;
     private javax.swing.JLabel lblTotal;

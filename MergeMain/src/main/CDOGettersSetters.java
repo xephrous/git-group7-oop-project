@@ -18,13 +18,13 @@ public class CDOGettersSetters {
     private String riderId;
     private String orderDateTime;
     private double subtotal;
-    private double shippingFee;
+    private double deliveryFee;
     private double totalAmount;
     private ArrayList<OrderItem> items;
 
     public CDOGettersSetters(String orderId, String customerName,
             String contactNumber, String deliveryAddress, String riderId,
-            String orderDateTime, double subtotal, double shippingFee,
+            String orderDateTime, double subtotal, double deliveryFee,
             double totalAmount, ArrayList<OrderItem> items) {
 
         this.orderId = orderId;
@@ -34,7 +34,7 @@ public class CDOGettersSetters {
         this.riderId = riderId;
         this.orderDateTime = orderDateTime;
         this.subtotal = subtotal;
-        this.shippingFee = shippingFee;
+        this.deliveryFee = deliveryFee;
         this.totalAmount = totalAmount;
         this.items = new ArrayList<OrderItem>(items);
     }
@@ -96,12 +96,12 @@ public class CDOGettersSetters {
         this.subtotal = subtotal;
     }
 
-    public double getShippingFee() {
-        return shippingFee;
+    public double getDeliveryFee() {
+        return deliveryFee;
     }
 
-    public void setShippingFee(double shippingFee) {
-        this.shippingFee = shippingFee;
+    public void setDeliveryFee(double deliveryFee) {
+        this.deliveryFee = deliveryFee;
     }
 
     public double getTotalAmount() {

@@ -18,6 +18,9 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 //handles the functions of the Customer Receipt frame
 public class ReceiptMain {
@@ -32,7 +35,7 @@ public class ReceiptMain {
     private final JLabel lblTime;
     private final JTextArea txtItems;
     private final JLabel lblSubtotal;
-    private final JLabel lblShippingFee;
+    private final JLabel lblDeliveryFee;
     private final JLabel lblTotal;
     private final JLabel lblReceiptStatus;
     private final JButton btnPrintReceipt;
@@ -49,7 +52,7 @@ public class ReceiptMain {
             JLabel lblTime,
             JTextArea txtItems,
             JLabel lblSubtotal,
-            JLabel lblShippingFee,
+            JLabel lblDeliveryFee,
             JLabel lblTotal,
             JLabel lblReceiptStatus,
             JButton btnPrintReceipt,
@@ -64,7 +67,7 @@ public class ReceiptMain {
         this.lblTime = lblTime;
         this.txtItems = txtItems;
         this.lblSubtotal = lblSubtotal;
-        this.lblShippingFee = lblShippingFee;
+        this.lblDeliveryFee = lblDeliveryFee;
         this.lblTotal = lblTotal;
         this.lblReceiptStatus = lblReceiptStatus;
         this.btnPrintReceipt = btnPrintReceipt;
@@ -88,7 +91,7 @@ public class ReceiptMain {
             String dateTime,
             String itemsText,
             double subtotal,
-            double shippingFee,
+            double deliveryFee,
             double totalAmount,
             String status) {
 
@@ -101,8 +104,24 @@ public class ReceiptMain {
         String[] dateParts = dateTime.split(" ", 2);
 
         if (dateParts.length == 2) {
-            lblDate.setText(dateParts[0]);
-            lblTime.setText(dateParts[1]);
+            try {
+                //convert the date into day-month-year format
+                LocalDate date = LocalDate.parse(
+                        dateParts[0],
+                        DateTimeFormatter.ofPattern("yyyy-MM-dd")
+                );
+
+                lblDate.setText(
+                        date.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"))
+                );
+
+                //display the time in 24-hour format
+                lblTime.setText(dateParts[1]);
+
+            } catch (DateTimeParseException e) {
+                lblDate.setText(dateParts[0]);
+                lblTime.setText(dateParts[1]);
+            }
         } else {
             lblDate.setText(dateTime);
             lblTime.setText("");
@@ -145,7 +164,7 @@ public class ReceiptMain {
 
         //display the order amounts
         lblSubtotal.setText(String.format("₱%.2f", subtotal));
-        lblShippingFee.setText(String.format("₱%.2f", shippingFee));
+        lblDeliveryFee.setText(String.format("₱%.2f", deliveryFee));
         lblTotal.setText(String.format("₱%.2f", totalAmount));
 
         //display the current delivery status

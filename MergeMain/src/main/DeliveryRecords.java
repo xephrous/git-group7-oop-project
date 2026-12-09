@@ -2,6 +2,9 @@
 !!! CHANGE THIS INTO UR PROJECT PACKAGE BEFORE MAKING UR PARTS!!!
 */
 package main;
+
+import javax.swing.JFrame;
+
 /*
 !!! CHANGE THIS INTO UR PROJECT PACKAGE BEFORE MAKING UR PARTS!!!
 */
@@ -16,6 +19,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
         setSize(1366, 768);
         setLocationRelativeTo(null);
         setResizable(true);
+        setTitle("Delivery Records");
 
         new DeliveryRecordMain(
         jTable2,
@@ -29,8 +33,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
         btnReceipt1,
         lblOrder_Found,
         lblDelivered_Orders,
-        lblDelivered_Sales
-        );
+        lblDelivered_Sales);
     }
 
     /**
@@ -53,6 +56,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
         foodmanagementbutton2 = new javax.swing.JButton();
         createdeliverybutton1 = new javax.swing.JButton();
         deliveryrecordsbutton1 = new javax.swing.JButton();
+        Title1 = new javax.swing.JLabel();
         pnlMain = new javax.swing.JPanel();
         pnlHeader = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -110,7 +114,6 @@ public class DeliveryRecords extends javax.swing.JFrame {
         Title.setBackground(new java.awt.Color(23, 36, 58));
         Title.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
         Title.setForeground(java.awt.Color.white);
-        Title.setText("DELIVERY TRACKER");
         Title.setAlignmentY(0.0F);
         Title.setPreferredSize(new java.awt.Dimension(190, 65));
         pnlSidebar.add(Title, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 230, -1));
@@ -219,6 +222,15 @@ public class DeliveryRecords extends javax.swing.JFrame {
         });
         pnlSidebar.add(deliveryrecordsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, -1, -1));
 
+        Title1.setBackground(new java.awt.Color(23, 36, 58));
+        Title1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        Title1.setForeground(java.awt.Color.white);
+        Title1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        Title1.setText("TITIKMAN RESTAURANT");
+        Title1.setAlignmentY(0.0F);
+        Title1.setPreferredSize(new java.awt.Dimension(190, 65));
+        pnlSidebar.add(Title1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 230, -1));
+
         pnlMain.setBackground(new java.awt.Color(243, 246, 250));
         pnlMain.setPreferredSize(new java.awt.Dimension(1105, 729));
         pnlMain.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -231,22 +243,22 @@ public class DeliveryRecords extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(153, 153, 153));
         jLabel1.setText("End Date");
-        pnlHeader.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 60, -1, -1));
+        pnlHeader.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 60, -1, -1));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(153, 153, 153));
         jLabel4.setText("Rider");
-        pnlHeader.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 60, -1, -1));
+        pnlHeader.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 60, -1, -1));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(153, 153, 153));
         jLabel5.setText("Status");
-        pnlHeader.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 60, -1, -1));
+        pnlHeader.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 60, -1, -1));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(153, 153, 153));
         jLabel6.setText("Start Date");
-        pnlHeader.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 60, -1, -1));
+        pnlHeader.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 60, -1, -1));
 
         btnStart_Date.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
         btnStart_Date.addActionListener(new java.awt.event.ActionListener() {
@@ -254,7 +266,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 btnStart_DateActionPerformed(evt);
             }
         });
-        pnlHeader.add(btnStart_Date, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 80, 130, 30));
+        pnlHeader.add(btnStart_Date, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 80, 130, 30));
 
         cbStatus.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
         cbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All statuses", "Preparing", "Out for Delivery", "Delivered", "Cancelled" }));
@@ -263,11 +275,16 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 cbStatusActionPerformed(evt);
             }
         });
-        pnlHeader.add(cbStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 80, 140, 30));
+        pnlHeader.add(cbStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 80, 140, 30));
 
         cbRider.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
         cbRider.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Riders", "Mark Santos", "John Reyes", "Alex cruz" }));
-        pnlHeader.add(cbRider, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 80, 150, 30));
+        cbRider.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cbRiderActionPerformed(evt);
+            }
+        });
+        pnlHeader.add(cbRider, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 80, 150, 30));
 
         btnEnd_Date.setFont(new java.awt.Font("Segoe UI", 0, 11)); // NOI18N
         btnEnd_Date.addActionListener(new java.awt.event.ActionListener() {
@@ -275,12 +292,12 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 btnEnd_DateActionPerformed(evt);
             }
         });
-        pnlHeader.add(btnEnd_Date, new org.netbeans.lib.awtextra.AbsoluteConstraints(700, 80, 120, 30));
+        pnlHeader.add(btnEnd_Date, new org.netbeans.lib.awtextra.AbsoluteConstraints(780, 80, 130, 30));
 
         Search.setBackground(java.awt.Color.white);
         Search.setForeground(new java.awt.Color(50, 60, 75));
         Search.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(210, 218, 228)));
-        pnlHeader.add(Search, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, 220, 30));
+        pnlHeader.add(Search, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, 260, 30));
 
         btnClear.setBackground(new java.awt.Color(190, 65, 65));
         btnClear.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
@@ -291,7 +308,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 btnClearActionPerformed(evt);
             }
         });
-        pnlHeader.add(btnClear, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 80, -1, 30));
+        pnlHeader.add(btnClear, new org.netbeans.lib.awtextra.AbsoluteConstraints(924, 80, 110, 30));
 
         jLabel10.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel10.setText("Search and Filter");
@@ -302,14 +319,14 @@ public class DeliveryRecords extends javax.swing.JFrame {
         jLabel11.setText("Search");
         pnlHeader.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 60, -1, -1));
 
-        pnlMain.add(pnlHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 950, 150));
+        pnlMain.add(pnlHeader, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 80, 1040, 150));
 
         lblHeaderTitle.setBackground(java.awt.Color.white);
         lblHeaderTitle.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lblHeaderTitle.setForeground(new java.awt.Color(35, 45, 60));
         lblHeaderTitle.setText("Delivery Record & Reports");
         lblHeaderTitle.setPreferredSize(new java.awt.Dimension(350, 30));
-        pnlMain.add(lblHeaderTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 380, 50));
+        pnlMain.add(lblHeaderTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 380, 50));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -340,7 +357,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jLabel3)
                             .addComponent(jLabel8))))
-                .addContainerGap(200, Short.MAX_VALUE))
+                .addContainerGap(220, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -354,7 +371,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        pnlMain.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(320, 250, 310, 80));
+        pnlMain.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 250, 330, 80));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -376,7 +393,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel9)
                     .addComponent(lblDelivered_Sales, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(195, Short.MAX_VALUE))
+                .addContainerGap(215, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -388,7 +405,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        pnlMain.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(640, 250, 310, 80));
+        pnlMain.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 250, 330, 80));
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
@@ -410,7 +427,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblOrder_Found, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(order_found))
-                .addContainerGap(199, Short.MAX_VALUE))
+                .addContainerGap(209, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -422,7 +439,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        pnlMain.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 310, 80));
+        pnlMain.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 250, 320, 80));
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
@@ -472,7 +489,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel2)
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 749, Short.MAX_VALUE)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 839, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -485,27 +502,27 @@ public class DeliveryRecords extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(26, 26, 26)
+                        .addComponent(jLabel2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 252, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGap(69, 69, 69)
                         .addComponent(jLabel16)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(cbDelivery_Status1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 143, Short.MAX_VALUE)
-                        .addComponent(btnReceipt1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(26, 26, 26)
-                        .addComponent(jLabel2)
-                        .addGap(26, 26, 26)
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)))
-                .addContainerGap())
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnReceipt1, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(27, 27, 27))
         );
 
-        pnlMain.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 360, 950, 310));
+        pnlMain.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 360, 1040, 350));
 
         lblPageDesc1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblPageDesc1.setForeground(new java.awt.Color(120, 130, 145));
         lblPageDesc1.setText("Search delivery record, manage order statuses, and review sales.");
         lblPageDesc1.setPreferredSize(new java.awt.Dimension(650, 25));
-        pnlMain.add(lblPageDesc1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 45, 350, 40));
+        pnlMain.add(lblPageDesc1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 40, 350, 40));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -514,37 +531,42 @@ public class DeliveryRecords extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addComponent(pnlSidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, 1152, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(12, Short.MAX_VALUE))
+                .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(59, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(pnlSidebar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(pnlSidebar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(pnlMain, javax.swing.GroupLayout.DEFAULT_SIZE, 735, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void ridermanagementbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ridermanagementbuttonActionPerformed
-        // TODO add your handling code here:
+        RiderFrame rider = new RiderFrame();
+        rider.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_ridermanagementbuttonActionPerformed
 
     private void logoutbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutbuttonActionPerformed
-        // TODO add your handling code here:
+        Login login = new Login();
+        login.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_logoutbuttonActionPerformed
 
     private void foodmanagementbutton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_foodmanagementbutton2ActionPerformed
-        // TODO add your handling code here:
+        FoodManagement food = new FoodManagement();
+        food.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_foodmanagementbutton2ActionPerformed
 
     private void createdeliverybutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createdeliverybutton1ActionPerformed
-        // TODO add your handling code here:
+        CDOFrame cdo = new CDOFrame();
+        cdo.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_createdeliverybutton1ActionPerformed
 
     private void deliveryrecordsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deliveryrecordsbutton1ActionPerformed
@@ -552,7 +574,9 @@ public class DeliveryRecords extends javax.swing.JFrame {
     }//GEN-LAST:event_deliveryrecordsbutton1ActionPerformed
 
     private void dashboardbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dashboardbutton1ActionPerformed
-        // TODO add your handling code here:
+        Dashboard dashboard = new Dashboard();
+        dashboard.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_dashboardbutton1ActionPerformed
 
     private void btnEnd_DateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnd_DateActionPerformed
@@ -579,6 +603,10 @@ public class DeliveryRecords extends javax.swing.JFrame {
         // TODO add your handling code here:
         
     }//GEN-LAST:event_btnStart_DateActionPerformed
+
+    private void cbRiderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbRiderActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cbRiderActionPerformed
 
     /**
      * @param args the command line arguments
@@ -619,6 +647,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
     private javax.swing.JLabel Menu;
     private javax.swing.JTextField Search;
     private javax.swing.JLabel Title;
+    private javax.swing.JLabel Title1;
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnEnd_Date;
     private javax.swing.JButton btnReceipt1;

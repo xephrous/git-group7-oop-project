@@ -17,6 +17,9 @@ public class RiderFrame extends javax.swing.JFrame {
         setSize(1366, 768);
         setLocationRelativeTo(null);
         setResizable(true);
+        setTitle("Rider Management");
+        
+        setAsterisks();
         
 //         Connect Rider Management functions to the JFrame.
         new RiderMain(
@@ -29,6 +32,12 @@ public class RiderFrame extends javax.swing.JFrame {
             btnDelete,
             btnClear
         );
+    }
+    
+    public void setAsterisks() {
+        lblRiderName.setText("<html>Rider Name <font color='red'>*</font></html>");
+        lblContactNum.setText("<html>Contact Number <font color='red'>*</font></html>");
+        lblMaxOrders.setText("<html>Maximum Active Orders <font color='red'>*</font></html>");
     }
 
     /**
@@ -82,9 +91,10 @@ public class RiderFrame extends javax.swing.JFrame {
         pnlSidebar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         Title.setBackground(new java.awt.Color(23, 36, 58));
-        Title.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
+        Title.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         Title.setForeground(java.awt.Color.white);
-        Title.setText("DELIVERY TRACKER");
+        Title.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        Title.setText("TITIKMAN RESTAURANT");
         Title.setAlignmentY(0.0F);
         Title.setPreferredSize(new java.awt.Dimension(190, 65));
         pnlSidebar.add(Title, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 230, -1));
@@ -205,9 +215,9 @@ public class RiderFrame extends javax.swing.JFrame {
         lblHeaderTitle.setBackground(java.awt.Color.white);
         lblHeaderTitle.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lblHeaderTitle.setForeground(new java.awt.Color(35, 45, 60));
-        lblHeaderTitle.setText("Restaurant Delivery Tracker System");
+        lblHeaderTitle.setText("TITIKMAN Restaurant Delivery Tracker");
         lblHeaderTitle.setPreferredSize(new java.awt.Dimension(350, 30));
-        pnlHeader.add(lblHeaderTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, -1, -1));
+        pnlHeader.add(lblHeaderTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, 300, -1));
 
         lblUser.setBackground(java.awt.Color.white);
         lblUser.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
@@ -387,7 +397,7 @@ public class RiderFrame extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tblRiders);
         tblRiders.getAccessibleContext().setAccessibleParent(pnlTable);
 
-        pnlTable.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 67, 995, 210));
+        pnlTable.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 67, 995, 220));
 
         lblTblTitle.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lblTblTitle.setForeground(new java.awt.Color(35, 45, 60));
@@ -395,7 +405,7 @@ public class RiderFrame extends javax.swing.JFrame {
         lblTblTitle.setPreferredSize(new java.awt.Dimension(250, 25));
         pnlTable.add(lblTblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 24, 145, -1));
 
-        pnlMain.add(pnlTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 400, -1, -1));
+        pnlMain.add(pnlTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(35, 400, -1, 310));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -409,11 +419,8 @@ public class RiderFrame extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnlSidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
+            .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(pnlSidebar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
@@ -424,19 +431,27 @@ public class RiderFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_ridermanagementbuttonActionPerformed
 
     private void logoutbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutbuttonActionPerformed
-        // TODO add your handling code here:
+        Login login = new Login();
+        login.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_logoutbuttonActionPerformed
 
     private void foodmanagementbutton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_foodmanagementbutton2ActionPerformed
-        // TODO add your handling code here:
+        FoodManagement food = new FoodManagement();
+        food.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_foodmanagementbutton2ActionPerformed
 
     private void createdeliverybutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createdeliverybutton1ActionPerformed
-        // TODO add your handling code here:
+        CDOFrame cdo = new CDOFrame();
+        cdo.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_createdeliverybutton1ActionPerformed
 
     private void deliveryrecordsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deliveryrecordsbutton1ActionPerformed
-        // TODO add your handling code here:
+        DeliveryRecords records = new DeliveryRecords();
+        records.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_deliveryrecordsbutton1ActionPerformed
 
     private void txtRiderNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtRiderNameActionPerformed
@@ -468,7 +483,9 @@ public class RiderFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnClearActionPerformed
 
     private void dashboardbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dashboardbutton1ActionPerformed
-        // TODO add your handling code here:
+        Dashboard dashboard = new Dashboard();
+        dashboard.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_dashboardbutton1ActionPerformed
 
     /**

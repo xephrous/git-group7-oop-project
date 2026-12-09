@@ -45,6 +45,15 @@ public class RiderMain{
 
     //generate a next rider ID
     private int nextRiderId;
+    
+    //checks whether the manager is currently editing a rider
+    private boolean isEditing = false;
+
+    private java.awt.Color originalEditColor;     //stores the original color of the Edit button
+    private java.awt.Color originalEditTextColor;     //stores the original text color of the Edit button
+
+    //stores the rider ID currently being edited
+    private String editingRiderId;
 
     //applying the variable names in the jframe
     public RiderMain(JTextField txtRiderName, 
@@ -63,6 +72,8 @@ public class RiderMain{
         this.tblRiders = tblRiders;
         this.btnAdd = btnAdd;
         this.btnEdit = btnEdit;
+        this.originalEditColor = btnEdit.getBackground();     //remember the original Edit button color
+        this.originalEditTextColor = btnEdit.getForeground();
         this.btnDelete = btnDelete;
         this.btnClear = btnClear;
 
@@ -118,10 +129,19 @@ public class RiderMain{
         btnDelete.addActionListener(e -> deleteRider());
         btnClear.addActionListener(e -> clearFields());
 
-        //when a table row is selected it copy its values into the form
+        //detects when a rider is selected or not
         tblRiders.getSelectionModel().addListSelectionListener(e -> {
-            if (!e.getValueIsAdjusting()){
+            if (!e.getValueIsAdjusting()){     //display the selected rider's information
                 showSelectedRider();
+
+                //disable Add Rider when a table row is selected
+                if (tblRiders.getSelectedRow() >= 0) {
+                    btnAdd.setEnabled(false);
+                    
+                }else{
+                    //enable Add Rider when no rider is selected
+                    btnAdd.setEnabled(!isEditing);
+                }
             }
         });
     }
@@ -192,6 +212,11 @@ public class RiderMain{
 
     //method adds a new rider using the values entered in the form
     private void addRider(){
+        //prevent adding another rider while a table row is selected
+        if (tblRiders.getSelectedRow() >= 0) {
+            JOptionPane.showMessageDialog(null, "Please clear the selected rider before adding a new rider.");
+            return;
+        }
         
         String name = txtRiderName.getText().trim();
         String contact = txtContactNum.getText().trim();
@@ -272,91 +297,241 @@ public class RiderMain{
             riderHashMap.remove(rider.getRiderId());
         }
         
-//        //generate the next Rider ID
-//int nextID = riders.size() + 1;
-//
-//// Format the Rider ID with three digits.
-//String riderId = String.format("RID-%03d", nextID);
+        //        //generate the next Rider ID
+        //int nextID = riders.size() + 1;
+        //
+        //// Format the Rider ID with three digits.
+        //String riderId = String.format("RID-%03d", nextID);
+    }
+    
+    
+    //handles both Edit mode and Save mode
+    private void editRider(){
+        //if the manager is not editing yet, enter Edit mode
+        if (!isEditing){
+            int selectedRow = tblRiders.getSelectedRow();
+            //require a selected rider
+            if (selectedRow < 0){
+                JOptionPane.showMessageDialog(null, "Please select a rider from the table first.");
+                return;
+            }
+
+            //get the selected rider ID
+            int modelRow = tblRiders.convertRowIndexToModel(selectedRow); 
+            editingRiderId = tblRiders.getModel().getValueAt(modelRow, 0).toString();
+
+            //check if the rider exists
+            if (!riderHashMap.containsKey(editingRiderId)){
+                JOptionPane.showMessageDialog(null, "The selected rider could not be found.");
+                return;
+            }
+
+            //enter Edit mode
+            isEditing = true;
+
+            //disable the Add Rider button
+            btnAdd.setEnabled(false);
+
+            //transform the Edit button into Save
+            btnEdit.setText("Save");
+            btnEdit.setBackground(new java.awt.Color(163, 230, 53));
+            btnEdit.setForeground(java.awt.Color.BLACK);
+            
+        }else{
+            //get the updated information from the form
+            String name = txtRiderName.getText().trim();
+            String contact = txtContactNum.getText().trim();
+            String maxText = txtMaxOrders.getText().trim();
+
+            //check if all fields are completed
+            if (name.isEmpty() || contact.isEmpty() || maxText.isEmpty()){
+                JOptionPane.showMessageDialog(null, "Please complete all rider information.");
+                return;
+            }
+
+            //validate the rider name
+            if (!name.matches("[a-zA-Z ]+")){
+                JOptionPane.showMessageDialog(null, "Rider name must contain letters only.");
+                return;
+            }
+
+            //prevent the file separator character
+            if (name.contains("|") || contact.contains("|")){
+                JOptionPane.showMessageDialog(null, "The character | is not allowed.");
+                return;
+            }
+
+            //validate the contact number
+            if (!contact.matches("[0-9]{11}")){
+                JOptionPane.showMessageDialog(null, "Contact number must contain exactly 11 digits.");
+                return;
+            }
+
+            //check if another rider is using this contact number
+            for (RiderGettersSetters existingRider : riderList){
+                //skip the rider currently being edited
+                if (existingRider.getRiderId().equals(editingRiderId)){
+                    continue;
+                }
+
+                if (existingRider.getContactNum().equals(contact)){
+                    JOptionPane.showMessageDialog(null, "This contact number is already registered to another rider!");
+                    return;
+                }
+            }
+
+            //validate the maximum orders
+            int maxOrders;
+
+            try{
+                maxOrders = Integer.parseInt(maxText);
+
+                if (maxOrders < 1 || maxOrders > 4){
+                    JOptionPane.showMessageDialog(null, "Maximum orders must be between 1 and 4.");
+                    return;
+                }
+
+            }catch (NumberFormatException e){
+                JOptionPane.showMessageDialog(null, "Maximum orders must be a whole number.");
+                return;
+            }
+
+            //find the rider currently being edited
+            RiderGettersSetters rider = riderHashMap.get(editingRiderId);
+
+            if (rider == null){
+                JOptionPane.showMessageDialog(null, "The selected rider could not be found.");
+                return;
+            }
+
+            //update the rider information
+            rider.setRiderName(name);
+            rider.setContactNum(contact);
+            rider.setMaxOrders(maxOrders);
+
+            //save the updated rider information
+            if (saveRiders()){
+
+                //exit Edit mode after successful saving
+                isEditing = false;
+                editingRiderId = null;
+
+                //enable the Add Rider button again
+                btnAdd.setEnabled(true);
+
+                //transform Save back into Edit
+                btnEdit.setText("Edit");
+                btnEdit.setBackground(originalEditColor);
+                btnEdit.setForeground(originalEditTextColor);
+
+                //refresh the table and clear the form
+                refreshTable();
+                clearFields();
+
+                JOptionPane.showMessageDialog(null, "Rider information updated successfully.");
+            }
+        }
     }
 
     //updates the selected rider using the form values
-    private void editRider(){
-        int selectedRow = tblRiders.getSelectedRow();    //get the selected row from the JTable
-
-        //require a selected rider before editing
-        if (selectedRow < 0){
-            JOptionPane.showMessageDialog(null, "Please select a rider from the table first.");
-            return;
-        }
-
-        String name = txtRiderName.getText().trim();
-        String contact = txtContactNum.getText().trim();
-        String maxText = txtMaxOrders.getText().trim();
-        
-        //check if the contact number contains exactly 11 digits
-        if (!contact.matches("[0-9]{11}")){
-            //then errors
-            JOptionPane.showMessageDialog(null, "Contact number must contain exactly 11 digits.");
-            return;
-        }
-
-        //check that all fields contain values
-        if (name.isEmpty() || contact.isEmpty() || maxText.isEmpty()){
-            JOptionPane.showMessageDialog(null, "Please complete all rider information.");
-            return;
-        }
-
-        //check that the file separator is not included in the text
-        if (name.contains("|") || contact.contains("|")){
-            JOptionPane.showMessageDialog(null, "The character | is not allowed.");
-            return;
-        }
-
-        if (!contact.matches("[0-9]{11}")){
-                JOptionPane.showMessageDialog(null, "Contact number must contain exactly 11 digits.");
-            return;
-        }
-
-        //get the maximum orders entered by the manager
-        int maxOrders = Integer.parseInt(txtMaxOrders.getText().trim());
-
-        //check if the maximum orders is 1 to 4 only
-        if (maxOrders < 1 || maxOrders > 4){
-            
-            //error if its above 4 or below 1
-            JOptionPane.showMessageDialog(null, "Maximum orders must be between 1 and 4.");
-            return;
-        }
-
-        //get the Rider ID from the selected table row
-        int modelRow = tblRiders.convertRowIndexToModel(selectedRow);
-        String riderId = tblRiders.getModel().getValueAt(modelRow, 0).toString();     //read the selected Rider ID as a String
-
-        //find the rider using the HashMap
-        RiderGettersSetters rider = riderHashMap.get(riderId);
-
-        //if rider cannot be found
-        if (rider == null){
-            JOptionPane.showMessageDialog(null, "The selected rider could not be found.");
-            return;
-        }
-
-        //update the rider details without changing the Rider ID or status
-        rider.setRiderName(name);
-        rider.setContactNum(contact);
-        rider.setMaxOrders(maxOrders);
-
-        //save the updated list
-        if (saveRiders()){
-            
-            //after saving, it will clear the form
-            refreshTable();
-            clearFields();
-
-            //msg for it successfully updates
-            JOptionPane.showMessageDialog(null, "Rider information updated successfully.");
-        }
-    }
+//    private void editRider(){
+//        int selectedRow = tblRiders.getSelectedRow();    //get the selected row from the JTable
+//
+//        //require a selected rider before editing
+//        if (selectedRow < 0){
+//            JOptionPane.showMessageDialog(null, "Please select a rider from the table first.");
+//            return;
+//        }
+//
+//        String name = txtRiderName.getText().trim();
+//        String contact = txtContactNum.getText().trim();
+//        String maxText = txtMaxOrders.getText().trim();
+//        
+//        //check if the contact number contains exactly 11 digits
+//        if (!contact.matches("[0-9]{11}")){
+//            //then errors
+//            JOptionPane.showMessageDialog(null, "Contact number must contain exactly 11 digits.");
+//            return;
+//        }
+//        
+//        //check if the contact number is already registered
+//        for (RiderGettersSetters existingRider : riderList){
+//            if (existingRider.getContactNum().equals(contact)){
+//                JOptionPane.showMessageDialog(null, "This contact number is already registered to another rider!");
+//                return;
+//            }
+//        }
+//
+//        //check that all fields contain values
+//        if (name.isEmpty() || contact.isEmpty() || maxText.isEmpty()){
+//            JOptionPane.showMessageDialog(null, "Please complete all rider information.");
+//            return;
+//        }
+//
+//        //check that the file separator is not included in the text
+//        if (name.contains("|") || contact.contains("|")){
+//            JOptionPane.showMessageDialog(null, "The character | is not allowed.");
+//            return;
+//        }
+//
+//        if (!contact.matches("[0-9]{11}")){
+//                JOptionPane.showMessageDialog(null, "Contact number must contain exactly 11 digits.");
+//            return;
+//        }
+//
+//        //get the maximum orders entered by the manager
+//        int maxOrders = Integer.parseInt(txtMaxOrders.getText().trim());
+//
+//        //check if the maximum orders is 1 to 4 only
+//        if (maxOrders < 1 || maxOrders > 4){
+//            
+//            //error if its above 4 or below 1
+//            JOptionPane.showMessageDialog(null, "Maximum orders must be between 1 and 4.");
+//            return;
+//        }
+//
+//        //get the Rider ID from the selected table row
+//        int modelRow = tblRiders.convertRowIndexToModel(selectedRow);
+//        String riderId = tblRiders.getModel().getValueAt(modelRow, 0).toString();     //read the selected Rider ID as a String
+//
+//        //find the rider using the HashMap
+//        RiderGettersSetters rider = riderHashMap.get(riderId);
+//
+//        //if rider cannot be found
+//        if (rider == null){
+//            JOptionPane.showMessageDialog(null, "The selected rider could not be found.");
+//            return;
+//        }
+//        
+//        //check if another rider is already using this contact number
+//        for (RiderGettersSetters existingRider : riderList){
+//            //skip the rider currently being edited
+//            if (existingRider.getRiderId().equals(riderId)){
+//                continue;
+//            }
+//
+//            if (existingRider.getContactNum().equals(contact)){
+//                JOptionPane.showMessageDialog(null, "This contact number is already registered to another rider!");
+//                return;
+//            }
+//        }
+//
+//        //update the rider details without changing the Rider ID or status
+//        rider.setRiderName(name);
+//        rider.setContactNum(contact);
+//        rider.setMaxOrders(maxOrders);
+//
+//        //save the updated list
+//        if (saveRiders()){
+//            
+//            //after saving, it will clear the form
+//            refreshTable();
+//            clearFields();
+//
+//            //msg for it successfully updates
+//            JOptionPane.showMessageDialog(null, "Rider information updated successfully.");
+//        }
+//    }
 
     //method deletes the selected rider from the list and file
     private void deleteRider(){
@@ -417,21 +592,21 @@ public class RiderMain{
             txtRiderName.setText(tblRiders.getModel().getValueAt(modelRow, 1).toString());
             txtContactNum.setText(tblRiders.getModel().getValueAt(modelRow, 2).toString());
             txtMaxOrders.setText(tblRiders.getModel().getValueAt(modelRow, 3).toString());
-        }catch (IndexOutOfBoundsException e) {
             
+        }catch (IndexOutOfBoundsException e){
             //if the selected row is no longer available
             System.out.println("The selected rider row is no longer available.");
         }
     }
 
     //method displays every rider from the list in the JTable
-    private void refreshTable() {
+    private void refreshTable(){
         //table model
         DefaultTableModel model = (DefaultTableModel) tblRiders.getModel();
         model.setRowCount(0);     //remove the table rows
 
         //add each riders details as a new table row
-        for (RiderGettersSetters rider : riderList) {
+        for (RiderGettersSetters rider : riderList){
             model.addRow(new Object[]{
                 rider.getRiderId(),
                 rider.getRiderName(),
@@ -443,13 +618,12 @@ public class RiderMain{
     }
 
     //method saves all riders to the file txt
-    private boolean saveRiders() {
-        
+    private boolean saveRiders(){
         //opens file for writing and replace its old info
-        try (BufferedWriter writer = Files.newBufferedWriter(riderFile)) {
+        try (BufferedWriter writer = Files.newBufferedWriter(riderFile)){
 
             //write each rider as one line
-            for (RiderGettersSetters rider : riderList) {
+            for (RiderGettersSetters rider : riderList){
                 writer.write(rider.getRiderId() + "|"
                         + cleanValue(rider.getRiderName()) + "|"
                         + cleanValue(rider.getContactNum()) + "|"
@@ -462,7 +636,7 @@ public class RiderMain{
             //when all records have been saved
             return true;
 
-        } catch (IOException e) {
+        }catch (IOException e){
             //error if the file cannot be saved
             JOptionPane.showMessageDialog(null, "Unable to save rider information.\n" + e.getMessage());
             return false;
@@ -470,18 +644,30 @@ public class RiderMain{
     }
 
 
-    // Removes characters that could break the text file format
+    //removes characters that could break the text file format
     private String cleanValue(String value) {
         return value.replace("|", " ")
                     .replace("\n", " ")
                     .replace("\r", " ");
     }
 
-    //clears the form like clear button
-    private void clearFields() {
+    //clears the form like clear button and resets the editing mode
+    private void clearFields(){
+        isEditing = false;     //exit Edit mode
+        editingRiderId = null;
+        btnAdd.setEnabled(true);     //enable the Add Rider button again
+
+        //restore the Edit button appearance
+        btnEdit.setText("Edit");
+        btnEdit.setBackground(originalEditColor);
+        btnEdit.setForeground(originalEditTextColor);
+
+        //clear all text fields
         txtRiderName.setText("");
         txtContactNum.setText("");
         txtMaxOrders.setText("");
+
+        //remove the selected table row
         tblRiders.clearSelection();
     }
 }

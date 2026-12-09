@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
@@ -130,8 +131,8 @@ public class DeliveryRecordMain {
 
     //sets the choices for the status dropdown beside the table
     private void setupStatusChoices() {
-        btnStartDate.setText("yyyy-MM-dd");
-        btnEndDate.setText("yyyy-MM-dd");
+        btnStartDate.setText("dd-MM-yyyy");
+        btnEndDate.setText("dd-MM-yyyy");
 
         cbChangeStatus.removeAllItems();
         cbChangeStatus.addItem("Preparing");
@@ -213,10 +214,10 @@ public class DeliveryRecordMain {
                     order.orderId,
                     order.customerName,
                     order.riderName,
-                    order.dateTime,
+                    formatDateTimeForDisplay(order.dateTime),
                     order.itemsText,
                     order.subtotal,
-                    order.shippingFee,
+                    order.deliveryFee,
                     order.totalAmount,
                     order.status
                 );
@@ -230,6 +231,17 @@ public class DeliveryRecordMain {
 
         //display an error if the order cannot be found
         JOptionPane.showMessageDialog(null, "The selected order could not be found.");
+    }
+    
+    //converts the saved date and time into the required display format.
+    private String formatDateTimeForDisplay(String dateTime) {
+        try {
+            LocalDateTime date = LocalDateTime.parse(dateTime, DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
+            return date.format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
+
+        } catch (DateTimeParseException e) {
+            return dateTime;
+        }
     }
 
     //reads rider IDs and names from the same file used by Create Delivery Order
@@ -298,7 +310,7 @@ public class DeliveryRecordMain {
             while ((line = reader.readLine()) != null) {
                 String[] data = line.split("\\|", -1);
 
-                //ID|Customer|Contact|Address|RiderID|DateTime|Subtotal|Shipping|Total|Items
+                //ID|Customer|Contact|Address|RiderID|DateTime|Subtotal|DeliveryFee|Total|Items
                 if (data.length >= 10) {
                     try {
                         DeliveryOrder order = new DeliveryOrder();
@@ -310,7 +322,7 @@ public class DeliveryRecordMain {
                         order.riderId = data[4].trim();
                         order.dateTime = data[5].trim();
                         order.subtotal = Double.parseDouble(data[6].trim());
-                        order.shippingFee = Double.parseDouble(data[7].trim());
+                        order.deliveryFee = Double.parseDouble(data[7].trim());
                         order.totalAmount = Double.parseDouble(data[8].trim());
                         order.itemsText = data[9].trim();
 
@@ -449,7 +461,7 @@ public class DeliveryRecordMain {
                     order.orderId,
                     order.customerName,
                     order.riderName,
-                    order.dateTime,
+                    formatDateTimeForDisplay(order.dateTime),
                     String.format("₱%.2f", order.totalAmount),
                     order.status
                 });
@@ -471,8 +483,8 @@ public class DeliveryRecordMain {
     //checks whether the order date is inside the selected date range
     private boolean isWithinDateRange(String dateTime) {
         try {
-            LocalDate orderDate = LocalDateTime.parse(dateTime,
-                    DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")).toLocalDate();
+            LocalDate orderDate = LocalDateTime.parse(dateTime, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
+            ).toLocalDate();
 
             if (startDate != null && orderDate.isBefore(startDate)) {
                 return false;
@@ -483,11 +495,12 @@ public class DeliveryRecordMain {
             }
 
             return true;
+
         } catch (DateTimeParseException e) {
             return false;
         }
     }
-
+    
     //refreshes the table after loading or changing a record
     private void refreshTable() {
         refreshRiderChoices();
@@ -496,41 +509,41 @@ public class DeliveryRecordMain {
 
     //asks the user to enter the start date using yyyy-MM-dd
     private void chooseStartDate() {
-        String value = JOptionPane.showInputDialog(null, "Enter start date (yyyy-MM-dd):");
+        String value = JOptionPane.showInputDialog(null, "Enter start date (dd-MM-yyyy):");
 
         if (value == null || value.trim().isEmpty()) {
             return;
         }
 
         try {
-            startDate = LocalDate.parse(value.trim());
-            btnStartDate.setText(startDate.toString());
+            startDate = LocalDate.parse(value.trim(), DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+            btnStartDate.setText(startDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
             filterRecords();
         } catch (DateTimeParseException e) {
-            JOptionPane.showMessageDialog(null, "Invalid date. Please use yyyy-MM-dd, for example 2026-12-08.");
+            JOptionPane.showMessageDialog(null, "Invalid date. Please use dd-MM-yyyy, for example 2026-12-08.");
         }
     }
 
     //asks the user to enter the end date using yyyy-MM-dd
     private void chooseEndDate() {
-        String value = JOptionPane.showInputDialog(null, "Enter end date (yyyy-MM-dd):");
+        String value = JOptionPane.showInputDialog(null, "Enter end date (dd-MM-yyyy):");
 
         if (value == null || value.trim().isEmpty()) {
             return;
         }
 
         try {
-            endDate = LocalDate.parse(value.trim());
+            endDate = LocalDate.parse(value.trim(), DateTimeFormatter.ofPattern("dd-MM-yyyy"));
 
             if (startDate != null && endDate.isBefore(startDate)) {
                 JOptionPane.showMessageDialog(null, "End date cannot be earlier than start date.");
                 return;
             }
 
-            btnEndDate.setText(endDate.toString());
+            btnEndDate.setText(endDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
             filterRecords();
         } catch (DateTimeParseException e) {
-            JOptionPane.showMessageDialog(null, "Invalid date. Please use yyyy-MM-dd, for example 2026-12-08.");
+            JOptionPane.showMessageDialog(null, "Invalid date. Please use dd-MM-yyyy, for example 2026-12-08.");
         }
     }
 
@@ -543,34 +556,83 @@ public class DeliveryRecordMain {
         startDate = null;
         endDate = null;
 
-        btnStartDate.setText("yyyy-MM-dd");
-        btnEndDate.setText("yyyy-MM-dd");
+        btnStartDate.setText("dd-MM-yyyy");
+        btnEndDate.setText("dd-MM-yyyy");
 
         filterRecords();
     }
 
     //saves all-time totals for the Dashboard, not the currently filtered totals
+    
     private void saveDashboardSummary() {
+
         int totalOrders = allOrders.size();
-        int totalDelivered = 0;
+        int preparing = 0;
+        int outForDelivery = 0;
+        int delivered = 0;
+        int cancelled = 0;
         double totalSales = 0.0;
 
+        //count orders based on their delivery status
         for (DeliveryOrder order : allOrders) {
-            if (order.status.equalsIgnoreCase("Delivered")) {
-                totalDelivered++;
+
+            if (order.status.equalsIgnoreCase("Preparing")) {
+                preparing++;
+
+            } else if (order.status.equalsIgnoreCase("Out for Delivery")) {
+                outForDelivery++;
+
+            } else if (order.status.equalsIgnoreCase("Delivered")) {
+                delivered++;
                 totalSales += order.totalAmount;
+                
+            }else if (order.status.equalsIgnoreCase("Cancelled")) {
+                cancelled++;
             }
         }
 
-        try (BufferedWriter writer = Files.newBufferedWriter( summaryFile, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING)) {
-            //format: TotalOrders|DeliveredOrders|DeliveredSales
-            writer.write(totalOrders + "|" + totalDelivered + "|" + totalSales);
+        //save dashboard information to the text file
+        try (BufferedWriter writer = Files.newBufferedWriter(
+                summaryFile,
+                StandardOpenOption.CREATE,
+                StandardOpenOption.TRUNCATE_EXISTING)) {
+
+            writer.write(totalOrders + "|" 
+                    + totalSales + "|" 
+                    + preparing + "|" 
+                    + outForDelivery + "|" 
+                    + delivered + "|" 
+                    + cancelled);
+            
             writer.newLine();
 
         } catch (IOException e) {
-            JOptionPane.showMessageDialog(null, "Unable to save dashboard summary.\n" + e.getMessage());
+            JOptionPane.showMessageDialog(null,
+                    "Unable to save dashboard summary.\n" + e.getMessage());
         }
     }
+    
+//    private void saveDashboardSummary() {
+//        int totalOrders = allOrders.size();
+//        int totalDelivered = 0;
+//        double totalSales = 0.0;
+//
+//        for (DeliveryOrder order : allOrders) {
+//            if (order.status.equalsIgnoreCase("Delivered")) {
+//                totalDelivered++;
+//                totalSales += order.totalAmount;
+//            }
+//        }
+//
+//        try (BufferedWriter writer = Files.newBufferedWriter( summaryFile, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING)) {
+//            //format: TotalOrders|DeliveredOrders|DeliveredSales
+//            writer.write(totalOrders + "|" + totalDelivered + "|" + totalSales);
+//            writer.newLine();
+//
+//        } catch (IOException e) {
+//            JOptionPane.showMessageDialog(null, "Unable to save dashboard summary.\n" + e.getMessage());
+//        }
+//    }
 
     //stores the details read from one line of CustomerOrders.txt
     private static class DeliveryOrder {
@@ -582,7 +644,7 @@ public class DeliveryRecordMain {
         private String riderName;
         private String dateTime;
         private double subtotal;
-        private double shippingFee;
+        private double deliveryFee;
         private double totalAmount;
         private String itemsText;
         private String status;

@@ -18,6 +18,14 @@ public class CDOFrame extends javax.swing.JFrame {
     
     public CDOFrame() {
         initComponents();
+        setTitle("Create Delivery Order");
+        setAsterisks();
+        
+        dashboardbutton1.addActionListener(e -> {
+        Dashboard dashboard = new Dashboard();
+        dashboard.setVisible(true);
+        this.dispose();
+    });
 
         // Connect the CDO Frame to its main functions.
         new CDOMain(
@@ -36,10 +44,19 @@ public class CDOFrame extends javax.swing.JFrame {
             lblShippingFee1,
             lblTotalAmount
         );
-
+        
         setSize(1366, 768);
         setLocationRelativeTo(null);
         setResizable(true);
+    }
+    
+    public void setAsterisks() {
+        lblCustomerName1.setText("<html>Customer Name <font color='red'>*</font></html>");
+        lblContactNum1.setText("<html>Contact Number <font color='red'>*</font></html>");
+        lblAddress.setText("<html>Delivery Address <font color='red'>*</font></html>");
+        lblProduct.setText("<html>Select Product <font color='red'>*</font></html>");
+        lblQuantity.setText("<html>Quantity <font color='red'>*</font></html>");
+        lblAssignRider.setText("<html>Assign Delivery Rider <font color='red'>*</font></html>");
     }
 
     /**
@@ -60,6 +77,7 @@ public class CDOFrame extends javax.swing.JFrame {
         foodmanagementbutton2 = new javax.swing.JButton();
         btnCreateDelivery = new javax.swing.JButton();
         deliveryrecordsbutton1 = new javax.swing.JButton();
+        Title1 = new javax.swing.JLabel();
         pnlMain = new javax.swing.JPanel();
         pnlHeader = new javax.swing.JPanel();
         lblUser = new javax.swing.JLabel();
@@ -109,7 +127,6 @@ public class CDOFrame extends javax.swing.JFrame {
         Title.setBackground(new java.awt.Color(23, 36, 58));
         Title.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
         Title.setForeground(java.awt.Color.white);
-        Title.setText("DELIVERY TRACKER");
         Title.setAlignmentY(0.0F);
         Title.setPreferredSize(new java.awt.Dimension(190, 65));
         pnlSidebar.add(Title, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 230, -1));
@@ -121,7 +138,7 @@ public class CDOFrame extends javax.swing.JFrame {
         Menu.setPreferredSize(new java.awt.Dimension(180, 25));
         pnlSidebar.add(Menu, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, 200, -1));
 
-        ridermanagementbutton.setBackground(new java.awt.Color(29, 36, 58));
+        ridermanagementbutton.setBackground(new java.awt.Color(23, 36, 58));
         ridermanagementbutton.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         ridermanagementbutton.setForeground(java.awt.Color.white);
         ridermanagementbutton.setText("Rider Management");
@@ -212,6 +229,15 @@ public class CDOFrame extends javax.swing.JFrame {
             }
         });
         pnlSidebar.add(deliveryrecordsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, -1, -1));
+
+        Title1.setBackground(new java.awt.Color(23, 36, 58));
+        Title1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
+        Title1.setForeground(java.awt.Color.white);
+        Title1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        Title1.setText("TITIKMAN RESTAURANT");
+        Title1.setAlignmentY(0.0F);
+        Title1.setPreferredSize(new java.awt.Dimension(190, 65));
+        pnlSidebar.add(Title1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 230, -1));
 
         pnlMain.setBackground(new java.awt.Color(243, 246, 250));
         pnlMain.setPreferredSize(new java.awt.Dimension(1105, 729));
@@ -422,7 +448,7 @@ public class CDOFrame extends javax.swing.JFrame {
 
         lblShippingFeeText.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         lblShippingFeeText.setForeground(new java.awt.Color(25, 44, 69));
-        lblShippingFeeText.setText("Shipping Fee");
+        lblShippingFeeText.setText("Delivery Fee:");
 
         lblTotalAmount.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
         lblTotalAmount.setForeground(new java.awt.Color(90, 110, 135));
@@ -529,26 +555,29 @@ public class CDOFrame extends javax.swing.JFrame {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(pnlSidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(pnlMain, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
+            .addComponent(pnlMain, javax.swing.GroupLayout.DEFAULT_SIZE, 735, Short.MAX_VALUE)
+            .addComponent(pnlSidebar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void ridermanagementbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ridermanagementbuttonActionPerformed
-        // TODO add your handling code here:
+        RiderFrame rider = new RiderFrame();
+        rider.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_ridermanagementbuttonActionPerformed
 
     private void logoutbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutbuttonActionPerformed
-        // TODO add your handling code here:
+        Login login = new Login();
+        login.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_logoutbuttonActionPerformed
 
     private void foodmanagementbutton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_foodmanagementbutton2ActionPerformed
-        // TODO add your handling code here:
+        FoodManagement food = new FoodManagement();
+        food.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_foodmanagementbutton2ActionPerformed
 
     private void btnCreateDeliveryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateDeliveryActionPerformed
@@ -556,7 +585,9 @@ public class CDOFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCreateDeliveryActionPerformed
 
     private void deliveryrecordsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deliveryrecordsbutton1ActionPerformed
-        // TODO add your handling code here:
+        DeliveryRecords records = new DeliveryRecords();
+        records.setVisible(true);
+        this.dispose();
     }//GEN-LAST:event_deliveryrecordsbutton1ActionPerformed
 
     private void cmbProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbProductActionPerformed
@@ -618,6 +649,7 @@ public class CDOFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Menu;
     private javax.swing.JLabel Title;
+    private javax.swing.JLabel Title1;
     private javax.swing.JButton btnAddItem;
     private javax.swing.JButton btnCreateDelivery;
     private javax.swing.JButton btnCreateOrder;

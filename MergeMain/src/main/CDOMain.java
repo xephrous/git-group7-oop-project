@@ -40,7 +40,7 @@ public class CDOMain {
     private final JButton btnCreateOrder;
     private final JButton btnClearForm;
     private final JLabel lblTotalItems;
-    private final JLabel lblShippingFee;
+    private final JLabel lblDeliveryFee;
     private final JLabel lblTotalAmount;
 
     //store the order items currently being prepared
@@ -57,7 +57,7 @@ public class CDOMain {
     private final Path riderFile;
     private final Path orderFile;
 
-    //shipping fee is statuc so its 50
+    //delivery fee is statuc so its 50
     private final double staticFee = 50.00;
 
     // Constructor: receives the components from CDOFrame.
@@ -73,7 +73,7 @@ public class CDOMain {
             JButton btnCreateOrder,
             JButton btnClearForm,
             JLabel lblTotalItems,
-            JLabel lblShippingFee,
+            JLabel lblDeliveryFee,
             JLabel lblTotalAmount){
 
         this.txtCustomerName = txtCustomerName;
@@ -88,7 +88,7 @@ public class CDOMain {
         this.btnCreateOrder = btnCreateOrder;
         this.btnClearForm = btnClearForm;
         this.lblTotalItems = lblTotalItems;
-        this.lblShippingFee = lblShippingFee;
+        this.lblDeliveryFee = lblDeliveryFee;
         this.lblTotalAmount = lblTotalAmount;
 
         orderItems = new ArrayList<CDOGettersSetters.OrderItem>();
@@ -187,7 +187,6 @@ public class CDOMain {
 
         //get the shared product list from Food Management
         for (Product product : ProductData.getProducts()){
-
             //display Product ID, Product Name, and Price in the ComboBox
             String productDetails = product.getProductId() + "|"
                     + product.getProductName() + "|"
@@ -377,7 +376,7 @@ public class CDOMain {
         }
     }
 
-    //update the Total Items, Shipping Fee, and Total Amount labels
+    //update the Total Items, deliveryFee, and Total Amount labels
     private void updateSum(){
         int totalItems = 0;
         double subtotal = 0.0;
@@ -390,7 +389,7 @@ public class CDOMain {
         double totalAmount = subtotal + staticFee;
 
         lblTotalItems.setText(String.valueOf(totalItems));
-        lblShippingFee.setText(String.format("₱%.2f", staticFee));
+        lblDeliveryFee.setText(String.format("₱%.2f", staticFee));
         lblTotalAmount.setText(String.format("₱%.2f", totalAmount));
     }
 
@@ -575,7 +574,7 @@ public class CDOMain {
                     + order.getRiderId() + "|"
                     + order.getOrderDateTime() + "|"
                     + order.getSubtotal() + "|"
-                    + order.getShippingFee() + "|"
+                    + order.getDeliveryFee() + "|"
                     + order.getTotalAmount() + "|"
                     + itemDetails.toString());
 
