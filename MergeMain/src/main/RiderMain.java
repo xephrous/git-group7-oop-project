@@ -334,7 +334,7 @@ public class RiderMain{
 
             //transform the Edit button into Save
             btnEdit.setText("Save");
-            btnEdit.setBackground(new java.awt.Color(163, 230, 53));
+            btnEdit.setBackground(new java.awt.Color(243, 213, 138));
             btnEdit.setForeground(java.awt.Color.BLACK);
             
         }else{

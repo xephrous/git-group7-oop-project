@@ -83,19 +83,22 @@ public class CustomerReceipt extends javax.swing.JFrame {
         lblRiderName = new javax.swing.JLabel();
         lblCustomerName = new javax.swing.JLabel();
         lblID = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
         setSize(new java.awt.Dimension(650, 750));
 
         pnlReceipt.setBackground(java.awt.Color.white);
+        pnlReceipt.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(229, 182, 83), 2, true));
         pnlReceipt.setPreferredSize(new java.awt.Dimension(400, 620));
 
-        lblRestaurant.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblRestaurant.setFont(new java.awt.Font("Arial Rounded MT Bold", 1, 14)); // NOI18N
+        lblRestaurant.setForeground(new java.awt.Color(229, 182, 83));
         lblRestaurant.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblRestaurant.setText("TITIKMAN RESTAURANT");
 
-        lblReceiptTitle.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        lblReceiptTitle.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
         lblReceiptTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblReceiptTitle.setText("Delivery Receipt");
         lblReceiptTitle.setPreferredSize(new java.awt.Dimension(340, 25));
@@ -122,7 +125,7 @@ public class CustomerReceipt extends javax.swing.JFrame {
 
         lblOrderedItems.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         lblOrderedItems.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lblOrderedItems.setText("ORDERED ITEMS");
+        lblOrderedItems.setText("ORDERED ITEMS:");
 
         txtItems.setEditable(false);
         txtItems.setColumns(20);
@@ -147,14 +150,14 @@ public class CustomerReceipt extends javax.swing.JFrame {
         lblReceiptStatus.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         lblReceiptStatus.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblReceiptStatus.setText("Delivery Status");
-        lblReceiptStatus.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(210, 220, 228)));
+        lblReceiptStatus.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(214, 165, 78), 1, true));
 
         jLabel1.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         jLabel1.setText("Thank you for ordering!");
 
-        btnPrintReceipt.setBackground(new java.awt.Color(49, 91, 145));
+        btnPrintReceipt.setBackground(new java.awt.Color(229, 182, 83));
         btnPrintReceipt.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnPrintReceipt.setForeground(java.awt.Color.white);
+        btnPrintReceipt.setForeground(java.awt.Color.black);
         btnPrintReceipt.setText("Print Receipt");
         btnPrintReceipt.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -162,9 +165,9 @@ public class CustomerReceipt extends javax.swing.JFrame {
             }
         });
 
-        btnClose.setBackground(new java.awt.Color(230, 234, 240));
+        btnClose.setBackground(new java.awt.Color(16, 36, 58));
         btnClose.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        btnClose.setForeground(new java.awt.Color(65, 75, 90));
+        btnClose.setForeground(new java.awt.Color(255, 255, 255));
         btnClose.setText("Close");
         btnClose.setFocusPainted(false);
         btnClose.setOpaque(true);
@@ -207,6 +210,8 @@ public class CustomerReceipt extends javax.swing.JFrame {
         lblID.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblID.setText("ID");
 
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/titikman-restaurant-logo.png"))); // NOI18N
+
         javax.swing.GroupLayout pnlReceiptLayout = new javax.swing.GroupLayout(pnlReceipt);
         pnlReceipt.setLayout(pnlReceiptLayout);
         pnlReceiptLayout.setHorizontalGroup(
@@ -225,7 +230,9 @@ public class CustomerReceipt extends javax.swing.JFrame {
                                 .addComponent(btnPrintReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(jSeparator4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jSeparator2, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlReceiptLayout.createSequentialGroup()
+                                .addComponent(jSeparator2, javax.swing.GroupLayout.DEFAULT_SIZE, 1, Short.MAX_VALUE)
+                                .addGap(358, 358, 358))
                             .addComponent(lblOrderedItems, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlReceiptLayout.createSequentialGroup()
@@ -258,21 +265,30 @@ public class CustomerReceipt extends javax.swing.JFrame {
                                     .addComponent(lblCustomerName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                     .addGroup(pnlReceiptLayout.createSequentialGroup()
                         .addGap(21, 21, 21)
-                        .addGroup(pnlReceiptLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(lblRestaurant, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblReceiptTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addContainerGap(27, Short.MAX_VALUE))
+                        .addGroup(pnlReceiptLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblReceiptTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblRestaurant, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(14, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlReceiptLayout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(jLabel6)
+                .addGap(146, 146, 146))
         );
         pnlReceiptLayout.setVerticalGroup(
             pnlReceiptLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlReceiptLayout.createSequentialGroup()
-                .addGap(43, 43, 43)
-                .addComponent(lblRestaurant, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(1, 1, 1)
-                .addComponent(lblReceiptTitle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 2, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(pnlReceiptLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(pnlReceiptLayout.createSequentialGroup()
+                        .addGap(124, 124, 124)
+                        .addComponent(jSeparator2, javax.swing.GroupLayout.PREFERRED_SIZE, 2, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlReceiptLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel6)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 9, Short.MAX_VALUE)
+                        .addComponent(lblRestaurant)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(lblReceiptTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 19, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(36, 36, 36)
                 .addGroup(pnlReceiptLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jlabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblID, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -322,7 +338,7 @@ public class CustomerReceipt extends javax.swing.JFrame {
                 .addGroup(pnlReceiptLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnPrintReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnClose, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(26, Short.MAX_VALUE))
+                .addContainerGap(18, Short.MAX_VALUE))
         );
 
         lblReceiptStatus.getAccessibleContext().setAccessibleName("");
@@ -340,7 +356,7 @@ public class CustomerReceipt extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(pnlReceipt, javax.swing.GroupLayout.DEFAULT_SIZE, 707, Short.MAX_VALUE)
+                .addComponent(pnlReceipt, javax.swing.GroupLayout.DEFAULT_SIZE, 760, Short.MAX_VALUE)
                 .addGap(15, 15, 15))
         );
 
@@ -399,6 +415,7 @@ public class CustomerReceipt extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;

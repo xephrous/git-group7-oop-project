@@ -106,7 +106,6 @@ public class FoodManagement extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         pnlSidebar = new javax.swing.JPanel();
-        Title = new javax.swing.JLabel();
         Menu = new javax.swing.JLabel();
         ridermanagementbutton = new javax.swing.JButton();
         dashboardbutton1 = new javax.swing.JButton();
@@ -115,14 +114,18 @@ public class FoodManagement extends javax.swing.JFrame {
         createdeliverybutton1 = new javax.swing.JButton();
         deliveryrecordsbutton1 = new javax.swing.JButton();
         Title1 = new javax.swing.JLabel();
+        jSeparator2 = new javax.swing.JSeparator();
+        jSeparator3 = new javax.swing.JSeparator();
+        jLabel1 = new javax.swing.JLabel();
         pnlHeader = new javax.swing.JPanel();
         lblUser = new javax.swing.JLabel();
         lblTitle = new javax.swing.JLabel();
         lblDesc = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel2.setBackground(new java.awt.Color(244, 246, 249));
+        jPanel2.setBackground(new java.awt.Color(16, 36, 58));
         jPanel2.setPreferredSize(new java.awt.Dimension(1400, 780));
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -131,27 +134,29 @@ public class FoodManagement extends javax.swing.JFrame {
         jLabel6.setForeground(new java.awt.Color(107, 114, 128));
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel4.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(214, 168, 75), 4, true));
         jPanel4.setForeground(new java.awt.Color(255, 255, 255));
 
         jLabel11.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        jLabel11.setForeground(new java.awt.Color(107, 114, 128));
+        jLabel11.setForeground(new java.awt.Color(16, 36, 58));
         jLabel11.setText("Product Name");
 
         jLabel12.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        jLabel12.setForeground(new java.awt.Color(107, 114, 128));
+        jLabel12.setForeground(new java.awt.Color(16, 36, 58));
         jLabel12.setText("Category");
 
         jLabel13.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(107, 114, 128));
+        jLabel13.setForeground(new java.awt.Color(16, 36, 58));
         jLabel13.setText("Unit Price (PHP)");
 
         jTextField3.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField3.setForeground(new java.awt.Color(51, 65, 85));
-        jTextField3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(209, 213, 219)));
+        jTextField3.setForeground(new java.awt.Color(16, 36, 58));
+        jTextField3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(100, 100, 100)));
         jTextField3.setOpaque(true);
 
-        jButton6.setBackground(new java.awt.Color(37, 99, 235));
+        jButton6.setBackground(new java.awt.Color(229, 182, 83));
         jButton6.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jButton6.setForeground(new java.awt.Color(16, 36, 58));
         jButton6.setText("Add Product");
         jButton6.setOpaque(true);
         jButton6.addActionListener(new java.awt.event.ActionListener() {
@@ -160,9 +165,9 @@ public class FoodManagement extends javax.swing.JFrame {
             }
         });
 
-        jButton7.setBackground(new java.awt.Color(244, 246, 249));
+        jButton7.setBackground(new java.awt.Color(16, 36, 58));
         jButton7.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jButton7.setForeground(new java.awt.Color(107, 114, 128));
+        jButton7.setForeground(new java.awt.Color(255, 255, 255));
         jButton7.setText("Cancel");
         jButton7.setOpaque(true);
         jButton7.addActionListener(new java.awt.event.ActionListener() {
@@ -172,11 +177,11 @@ public class FoodManagement extends javax.swing.JFrame {
         });
 
         jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel15.setForeground(new java.awt.Color(23, 43, 69));
+        jLabel15.setForeground(new java.awt.Color(16, 36, 58));
         jLabel15.setText("Add New Product");
 
         jComboBox1.setBackground(new java.awt.Color(255, 255, 255));
-        jComboBox1.setForeground(new java.awt.Color(30, 41, 59));
+        jComboBox1.setForeground(new java.awt.Color(16, 36, 58));
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Burger", "Meals", "Drinks", "Sides", "Dessert" }));
         jComboBox1.setToolTipText("");
         jComboBox1.setOpaque(true);
@@ -187,8 +192,8 @@ public class FoodManagement extends javax.swing.JFrame {
         });
 
         jTextField1.setBackground(new java.awt.Color(255, 255, 255));
-        jTextField1.setForeground(new java.awt.Color(51, 65, 85));
-        jTextField1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(209, 213, 219)));
+        jTextField1.setForeground(new java.awt.Color(16, 36, 58));
+        jTextField1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(100, 100, 100)));
         jTextField1.setOpaque(true);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -202,7 +207,7 @@ public class FoodManagement extends javax.swing.JFrame {
                         .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 111, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jButton7)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addContainerGap(415, Short.MAX_VALUE))
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel11)
@@ -210,7 +215,7 @@ public class FoodManagement extends javax.swing.JFrame {
                             .addComponent(jLabel13, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 279, Short.MAX_VALUE)
                             .addComponent(jTextField3))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 28, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 297, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel12))
@@ -219,7 +224,7 @@ public class FoodManagement extends javax.swing.JFrame {
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(17, 17, 17)
+                .addGap(21, 21, 21)
                 .addComponent(jLabel15)
                 .addGap(18, 18, 18)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -241,25 +246,26 @@ public class FoodManagement extends javax.swing.JFrame {
         );
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel5.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(214, 168, 75), 4, true));
         jPanel5.setForeground(new java.awt.Color(37, 99, 235));
 
-        jLabel14.setBackground(new java.awt.Color(239, 246, 255));
+        jLabel14.setBackground(new java.awt.Color(229, 182, 83));
         jLabel14.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel14.setForeground(new java.awt.Color(37, 99, 235));
+        jLabel14.setForeground(new java.awt.Color(16, 36, 58));
         jLabel14.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel14.setText("i");
         jLabel14.setOpaque(true);
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel10.setForeground(new java.awt.Color(23, 43, 69));
+        jLabel10.setForeground(new java.awt.Color(16, 36, 58));
         jLabel10.setText("Product Information");
 
-        jLabel16.setForeground(new java.awt.Color(107, 114, 128));
+        jLabel16.setForeground(new java.awt.Color(100, 100, 100));
         jLabel16.setText("Products saved here will be available when creating a new order");
 
         jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        jLabel17.setForeground(new java.awt.Color(37, 99, 235));
-        jLabel17.setText("5 Products rigestered");
+        jLabel17.setForeground(new java.awt.Color(180, 130, 35));
+        jLabel17.setText("5 Products Registered");
 
         javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
         jPanel5.setLayout(jPanel5Layout);
@@ -289,32 +295,37 @@ public class FoodManagement extends javax.swing.JFrame {
         );
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel6.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(214, 168, 75), 4, true));
 
         jLabel18.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel18.setForeground(new java.awt.Color(23, 43, 69));
+        jLabel18.setForeground(new java.awt.Color(16, 36, 58));
         jLabel18.setText("Product List");
 
-        jLabel19.setForeground(new java.awt.Color(107, 114, 128));
+        jLabel19.setForeground(new java.awt.Color(100, 100, 100));
         jLabel19.setText("5 Rigestered Products");
 
         jScrollPane1.getViewport().setBackground(java.awt.Color.WHITE);
 
         jTable1.setBackground(new java.awt.Color(245, 247, 250));
-        jTable1.setForeground(new java.awt.Color(51, 65, 85));
+        jTable1.setForeground(new java.awt.Color(16, 36, 58));
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {"PRD-001", "Chicken Burger", "Burger", "₱120.00", "Edit / Delete"},
-                {"PRD-002", "Beef Burger", "Burger", "₱150.00", "Edit / Delete"},
-                {"PRD-003", "Coke Regular", "Drinks", "₱50.00", "Edit / Delete"},
-                {"PRD-004", "French Fries", "Sides", "₱75.00", "Edit / Delete"},
-                {"PRD-005", "Chicken Meal", "Meals", "₱180.00", "Edit / Delete"}
+                {"PRD-001", "Mushroom Swiss Burger", "Burger", "₱149.00", "Edit / Delete"},
+                {"PRD-002", "Crispy Chicken Burger", "Burger", "₱129.00", "Edit / Delete"},
+                {"PRD-003", "Creamy Chicken Alfredo", "Meals", "₱159.00", "Edit / Delete"},
+                {"PRD-004", "Chocolate Lava Cake", "Dessert", "₱99.00", "Edit / Delete"},
+                {"PRD-005", "Strawberry Yakult Cooler", "Drinks", "₱69.00", "Edit / Delete"},
+                {"PRD-006", "Iced Caramel Macchiato", "Drinks", "₱89.00", "Edit / Delete"},
+                {"PRD-007", "Loaded Cheese Fries", "Sides", "₱89.00", "Edit / Delete"}
             },
             new String [] {
                 "Product ID", "Product Name", "Category", "Unit Price", "Actions"
             }
         ));
-        jTable1.setGridColor(new java.awt.Color(220, 228, 238));
+        jTable1.setGridColor(new java.awt.Color(225, 210, 175));
         jTable1.setRowHeight(60);
+        jTable1.setSelectionBackground(new java.awt.Color(229, 182, 83));
+        jTable1.setSelectionForeground(new java.awt.Color(16, 36, 58));
         jTable1.setShowGrid(true);
 
         jScrollPane1.setViewportView(jTable1);
@@ -324,77 +335,71 @@ public class FoodManagement extends javax.swing.JFrame {
         jPanel6Layout.setHorizontalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(28, 28, 28)
                 .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGap(28, 28, 28)
-                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel19)
-                            .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel6Layout.createSequentialGroup()
-                        .addGap(24, 24, 24)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1061, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(jLabel19)
+                    .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1027, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel6Layout.setVerticalGroup(
             jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel6Layout.createSequentialGroup()
-                .addGap(19, 19, 19)
+                .addContainerGap(19, Short.MAX_VALUE)
                 .addComponent(jLabel18)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel19)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(17, Short.MAX_VALUE))
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 265, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12))
         );
 
-        pnlSidebar.setBackground(new java.awt.Color(23, 36, 58));
+        pnlSidebar.setBackground(new java.awt.Color(16, 36, 58));
         pnlSidebar.setPreferredSize(new java.awt.Dimension(245, 729));
         pnlSidebar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        Title.setBackground(new java.awt.Color(23, 36, 58));
-        Title.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
-        Title.setForeground(java.awt.Color.white);
-        Title.setAlignmentY(0.0F);
-        Title.setPreferredSize(new java.awt.Dimension(190, 65));
-        pnlSidebar.add(Title, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 230, -1));
 
         Menu.setBackground(new java.awt.Color(23, 36, 58));
         Menu.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         Menu.setForeground(new java.awt.Color(157, 170, 190));
         Menu.setText("MAIN MENU");
         Menu.setPreferredSize(new java.awt.Dimension(180, 25));
-        pnlSidebar.add(Menu, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, 200, -1));
+        pnlSidebar.add(Menu, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 180, 200, -1));
 
-        ridermanagementbutton.setBackground(new java.awt.Color(23, 38, 62));
+        ridermanagementbutton.setBackground(new java.awt.Color(23, 36, 58));
         ridermanagementbutton.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        ridermanagementbutton.setForeground(java.awt.Color.white);
+        ridermanagementbutton.setForeground(new java.awt.Color(229, 182, 83));
+        ridermanagementbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/rider-management-icon.png"))); // NOI18N
         ridermanagementbutton.setText("Rider Management");
         ridermanagementbutton.setToolTipText("");
         ridermanagementbutton.setFocusPainted(false);
         ridermanagementbutton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ridermanagementbutton.setIconTextGap(12);
         ridermanagementbutton.setOpaque(true);
         ridermanagementbutton.setPreferredSize(new java.awt.Dimension(210, 43));
-        pnlSidebar.add(ridermanagementbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, -1, -1));
+        pnlSidebar.add(ridermanagementbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 320, -1, -1));
 
         dashboardbutton1.setBackground(new java.awt.Color(23, 36, 58));
         dashboardbutton1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        dashboardbutton1.setForeground(java.awt.Color.white);
+        dashboardbutton1.setForeground(new java.awt.Color(229, 182, 83));
+        dashboardbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/dashboard-icon.png"))); // NOI18N
         dashboardbutton1.setText("Dashboard");
         dashboardbutton1.setToolTipText("");
         dashboardbutton1.setFocusPainted(false);
         dashboardbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        dashboardbutton1.setIconTextGap(12);
         dashboardbutton1.setOpaque(true);
         dashboardbutton1.setPreferredSize(new java.awt.Dimension(210, 43));
-        pnlSidebar.add(dashboardbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, -1, -1));
+        pnlSidebar.add(dashboardbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, -1, -1));
 
         logoutbutton.setBackground(new java.awt.Color(23, 36, 58));
         logoutbutton.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        logoutbutton.setForeground(java.awt.Color.white);
+        logoutbutton.setForeground(new java.awt.Color(229, 182, 83));
+        logoutbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/log-out-icon.png"))); // NOI18N
         logoutbutton.setText("Logout");
         logoutbutton.setToolTipText("");
         logoutbutton.setBorderPainted(false);
         logoutbutton.setFocusPainted(false);
-        logoutbutton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        logoutbutton.setIconTextGap(12);
         logoutbutton.setOpaque(true);
         logoutbutton.setPreferredSize(new java.awt.Dimension(210, 43));
         logoutbutton.addActionListener(new java.awt.event.ActionListener() {
@@ -402,74 +407,92 @@ public class FoodManagement extends javax.swing.JFrame {
                 logoutbuttonActionPerformed(evt);
             }
         });
-        pnlSidebar.add(logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 680, 80, -1));
+        pnlSidebar.add(logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 660, 120, -1));
 
-        foodmanagementbutton2.setBackground(new java.awt.Color(49, 91, 145));
+        foodmanagementbutton2.setBackground(new java.awt.Color(229, 182, 83));
         foodmanagementbutton2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        foodmanagementbutton2.setForeground(java.awt.Color.white);
+        foodmanagementbutton2.setForeground(java.awt.Color.black);
+        foodmanagementbutton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/food-management-active.png"))); // NOI18N
         foodmanagementbutton2.setText("Food Management");
         foodmanagementbutton2.setToolTipText("");
         foodmanagementbutton2.setFocusPainted(false);
         foodmanagementbutton2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        foodmanagementbutton2.setIconTextGap(12);
         foodmanagementbutton2.setOpaque(true);
         foodmanagementbutton2.setPreferredSize(new java.awt.Dimension(210, 43));
-        pnlSidebar.add(foodmanagementbutton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 200, -1, -1));
+        pnlSidebar.add(foodmanagementbutton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, -1, -1));
 
         createdeliverybutton1.setBackground(new java.awt.Color(23, 36, 58));
         createdeliverybutton1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        createdeliverybutton1.setForeground(java.awt.Color.white);
+        createdeliverybutton1.setForeground(new java.awt.Color(229, 182, 83));
+        createdeliverybutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/create-delivery-order-icon.png"))); // NOI18N
         createdeliverybutton1.setText("Create Delivery Order");
         createdeliverybutton1.setToolTipText("");
         createdeliverybutton1.setFocusPainted(false);
         createdeliverybutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        createdeliverybutton1.setIconTextGap(12);
         createdeliverybutton1.setOpaque(true);
         createdeliverybutton1.setPreferredSize(new java.awt.Dimension(210, 43));
-        pnlSidebar.add(createdeliverybutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, -1, -1));
+        pnlSidebar.add(createdeliverybutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 370, -1, -1));
 
         deliveryrecordsbutton1.setBackground(new java.awt.Color(23, 36, 58));
         deliveryrecordsbutton1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        deliveryrecordsbutton1.setForeground(java.awt.Color.white);
+        deliveryrecordsbutton1.setForeground(new java.awt.Color(229, 182, 83));
+        deliveryrecordsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/delivery-records-icon.png"))); // NOI18N
         deliveryrecordsbutton1.setText("Delivery Records");
         deliveryrecordsbutton1.setToolTipText("");
         deliveryrecordsbutton1.setFocusPainted(false);
         deliveryrecordsbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        deliveryrecordsbutton1.setIconTextGap(12);
         deliveryrecordsbutton1.setOpaque(true);
         deliveryrecordsbutton1.setPreferredSize(new java.awt.Dimension(210, 43));
-        pnlSidebar.add(deliveryrecordsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, -1, -1));
+        pnlSidebar.add(deliveryrecordsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 420, -1, -1));
 
         Title1.setBackground(new java.awt.Color(23, 36, 58));
-        Title1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        Title1.setForeground(java.awt.Color.white);
+        Title1.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 18)); // NOI18N
+        Title1.setForeground(new java.awt.Color(229, 182, 83));
         Title1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         Title1.setText("TITIKMAN RESTAURANT");
         Title1.setAlignmentY(0.0F);
         Title1.setPreferredSize(new java.awt.Dimension(190, 65));
-        pnlSidebar.add(Title1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 230, -1));
+        pnlSidebar.add(Title1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 230, -1));
+        pnlSidebar.add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 650, -1, -1));
 
-        pnlHeader.setBackground(java.awt.Color.white);
-        pnlHeader.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 225, 232)));
+        jSeparator3.setBackground(new java.awt.Color(214, 168, 75));
+        jSeparator3.setForeground(new java.awt.Color(214, 168, 75));
+        pnlSidebar.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 500, 230, 20));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/titikman-restaurant-logo.png"))); // NOI18N
+        pnlSidebar.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, -1, -1));
+
+        pnlHeader.setBackground(new java.awt.Color(16, 36, 58));
+        pnlHeader.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(228, 182, 83), 2, true));
         pnlHeader.setPreferredSize(new java.awt.Dimension(1105, 75));
         pnlHeader.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblUser.setBackground(java.awt.Color.white);
-        lblUser.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
-        lblUser.setForeground(new java.awt.Color(23, 36, 58));
+        lblUser.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        lblUser.setForeground(new java.awt.Color(229, 182, 83));
         lblUser.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblUser.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/manager-icon.png"))); // NOI18N
         lblUser.setText("Manager");
         lblUser.setPreferredSize(new java.awt.Dimension(220, 30));
-        pnlHeader.add(lblUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(840, 20, -1, -1));
+        pnlHeader.add(lblUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 10, 240, 50));
 
         lblTitle.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
-        lblTitle.setForeground(new java.awt.Color(35, 45, 60));
+        lblTitle.setForeground(new java.awt.Color(229, 182, 83));
+        lblTitle.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/food-management-icon.png"))); // NOI18N
         lblTitle.setText("Food Management");
+        lblTitle.setIconTextGap(10);
         lblTitle.setPreferredSize(new java.awt.Dimension(400, 40));
-        pnlHeader.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, -1, -1));
+        pnlHeader.add(lblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, -1, -1));
 
-        lblDesc.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        lblDesc.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         lblDesc.setForeground(new java.awt.Color(120, 130, 145));
         lblDesc.setText("Maintain the restaurant's product list and pricing.");
         lblDesc.setPreferredSize(new java.awt.Dimension(650, 25));
-        pnlHeader.add(lblDesc, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 40, -1, -1));
+        pnlHeader.add(lblDesc, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 40, -1, -1));
+        pnlHeader.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(290, 70, -1, -1));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -478,23 +501,19 @@ public class FoodManagement extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addComponent(pnlSidebar, javax.swing.GroupLayout.PREFERRED_SIZE, 251, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(jPanel6, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGroup(jPanel2Layout.createSequentialGroup()
+                            .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGap(18, 18, 18)
+                            .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                .addGap(74, 74, 74)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(0, 0, Short.MAX_VALUE)))
-                        .addGap(30, 30, 30))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, 1128, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(35, 35, 35)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel6))
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                    .addComponent(jLabel4)
+                    .addComponent(jLabel6))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -506,16 +525,16 @@ public class FoodManagement extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jLabel6))
                     .addComponent(pnlHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(9, 9, 9)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(9, 9, 9)
-                        .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addComponent(pnlSidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(17, 17, 17))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addComponent(pnlSidebar, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -681,7 +700,6 @@ public class FoodManagement extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Menu;
-    private javax.swing.JLabel Title;
     private javax.swing.JLabel Title1;
     private javax.swing.JButton createdeliverybutton1;
     private javax.swing.JButton dashboardbutton1;
@@ -690,6 +708,7 @@ public class FoodManagement extends javax.swing.JFrame {
     private javax.swing.JButton jButton6;
     private javax.swing.JButton jButton7;
     private javax.swing.JComboBox<String> jComboBox1;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
@@ -707,6 +726,9 @@ public class FoodManagement extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSeparator2;
+    private javax.swing.JSeparator jSeparator3;
     private javax.swing.JTable jTable1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField3;

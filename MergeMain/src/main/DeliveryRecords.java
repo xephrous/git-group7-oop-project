@@ -48,7 +48,6 @@ public class DeliveryRecords extends javax.swing.JFrame {
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         pnlSidebar = new javax.swing.JPanel();
-        Title = new javax.swing.JLabel();
         Menu = new javax.swing.JLabel();
         ridermanagementbutton = new javax.swing.JButton();
         dashboardbutton1 = new javax.swing.JButton();
@@ -57,6 +56,8 @@ public class DeliveryRecords extends javax.swing.JFrame {
         createdeliverybutton1 = new javax.swing.JButton();
         deliveryrecordsbutton1 = new javax.swing.JButton();
         Title1 = new javax.swing.JLabel();
+        jSeparator3 = new javax.swing.JSeparator();
+        jLabel7 = new javax.swing.JLabel();
         pnlMain = new javax.swing.JPanel();
         pnlHeader = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -90,6 +91,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable2 = new javax.swing.JTable();
         lblPageDesc1 = new javax.swing.JLabel();
+        lblUser = new javax.swing.JLabel();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -111,27 +113,22 @@ public class DeliveryRecords extends javax.swing.JFrame {
         pnlSidebar.setPreferredSize(new java.awt.Dimension(245, 729));
         pnlSidebar.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        Title.setBackground(new java.awt.Color(23, 36, 58));
-        Title.setFont(new java.awt.Font("Arial", 1, 22)); // NOI18N
-        Title.setForeground(java.awt.Color.white);
-        Title.setAlignmentY(0.0F);
-        Title.setPreferredSize(new java.awt.Dimension(190, 65));
-        pnlSidebar.add(Title, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 230, -1));
-
         Menu.setBackground(new java.awt.Color(23, 36, 58));
         Menu.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
         Menu.setForeground(new java.awt.Color(157, 170, 190));
         Menu.setText("MAIN MENU");
         Menu.setPreferredSize(new java.awt.Dimension(180, 25));
-        pnlSidebar.add(Menu, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 100, 200, -1));
+        pnlSidebar.add(Menu, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 180, 200, -1));
 
         ridermanagementbutton.setBackground(new java.awt.Color(23, 36, 58));
         ridermanagementbutton.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        ridermanagementbutton.setForeground(java.awt.Color.white);
+        ridermanagementbutton.setForeground(new java.awt.Color(229, 182, 83));
+        ridermanagementbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/rider-management-icon.png"))); // NOI18N
         ridermanagementbutton.setText("Rider Management");
         ridermanagementbutton.setToolTipText("");
         ridermanagementbutton.setFocusPainted(false);
         ridermanagementbutton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        ridermanagementbutton.setIconTextGap(12);
         ridermanagementbutton.setOpaque(true);
         ridermanagementbutton.setPreferredSize(new java.awt.Dimension(210, 43));
         ridermanagementbutton.addActionListener(new java.awt.event.ActionListener() {
@@ -139,15 +136,17 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 ridermanagementbuttonActionPerformed(evt);
             }
         });
-        pnlSidebar.add(ridermanagementbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, -1, -1));
+        pnlSidebar.add(ridermanagementbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 320, -1, -1));
 
         dashboardbutton1.setBackground(new java.awt.Color(23, 36, 58));
         dashboardbutton1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        dashboardbutton1.setForeground(java.awt.Color.white);
+        dashboardbutton1.setForeground(new java.awt.Color(229, 182, 83));
+        dashboardbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/dashboard-icon.png"))); // NOI18N
         dashboardbutton1.setText("Dashboard");
         dashboardbutton1.setToolTipText("");
         dashboardbutton1.setFocusPainted(false);
         dashboardbutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        dashboardbutton1.setIconTextGap(12);
         dashboardbutton1.setOpaque(true);
         dashboardbutton1.setPreferredSize(new java.awt.Dimension(210, 43));
         dashboardbutton1.addActionListener(new java.awt.event.ActionListener() {
@@ -155,16 +154,18 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 dashboardbutton1ActionPerformed(evt);
             }
         });
-        pnlSidebar.add(dashboardbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, -1, -1));
+        pnlSidebar.add(dashboardbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, -1, -1));
 
         logoutbutton.setBackground(new java.awt.Color(23, 36, 58));
         logoutbutton.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        logoutbutton.setForeground(java.awt.Color.white);
+        logoutbutton.setForeground(new java.awt.Color(229, 182, 83));
+        logoutbutton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/log-out-icon.png"))); // NOI18N
         logoutbutton.setText("Logout");
         logoutbutton.setToolTipText("");
         logoutbutton.setBorderPainted(false);
         logoutbutton.setFocusPainted(false);
         logoutbutton.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        logoutbutton.setIconTextGap(12);
         logoutbutton.setOpaque(true);
         logoutbutton.setPreferredSize(new java.awt.Dimension(210, 43));
         logoutbutton.addActionListener(new java.awt.event.ActionListener() {
@@ -172,15 +173,17 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 logoutbuttonActionPerformed(evt);
             }
         });
-        pnlSidebar.add(logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 680, 80, -1));
+        pnlSidebar.add(logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 660, 120, -1));
 
         foodmanagementbutton2.setBackground(new java.awt.Color(23, 36, 58));
         foodmanagementbutton2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        foodmanagementbutton2.setForeground(java.awt.Color.white);
+        foodmanagementbutton2.setForeground(new java.awt.Color(229, 182, 83));
+        foodmanagementbutton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/food-management-icon.png"))); // NOI18N
         foodmanagementbutton2.setText("Food Management");
         foodmanagementbutton2.setToolTipText("");
         foodmanagementbutton2.setFocusPainted(false);
         foodmanagementbutton2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        foodmanagementbutton2.setIconTextGap(12);
         foodmanagementbutton2.setOpaque(true);
         foodmanagementbutton2.setPreferredSize(new java.awt.Dimension(210, 43));
         foodmanagementbutton2.addActionListener(new java.awt.event.ActionListener() {
@@ -188,15 +191,17 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 foodmanagementbutton2ActionPerformed(evt);
             }
         });
-        pnlSidebar.add(foodmanagementbutton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 200, -1, -1));
+        pnlSidebar.add(foodmanagementbutton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 270, -1, -1));
 
         createdeliverybutton1.setBackground(new java.awt.Color(23, 36, 58));
         createdeliverybutton1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        createdeliverybutton1.setForeground(java.awt.Color.white);
+        createdeliverybutton1.setForeground(new java.awt.Color(229, 182, 83));
+        createdeliverybutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/create-delivery-order-icon.png"))); // NOI18N
         createdeliverybutton1.setText("Create Delivery Order");
         createdeliverybutton1.setToolTipText("");
         createdeliverybutton1.setFocusPainted(false);
         createdeliverybutton1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        createdeliverybutton1.setIconTextGap(12);
         createdeliverybutton1.setOpaque(true);
         createdeliverybutton1.setPreferredSize(new java.awt.Dimension(210, 43));
         createdeliverybutton1.addActionListener(new java.awt.event.ActionListener() {
@@ -204,11 +209,12 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 createdeliverybutton1ActionPerformed(evt);
             }
         });
-        pnlSidebar.add(createdeliverybutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, -1, -1));
+        pnlSidebar.add(createdeliverybutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 370, -1, -1));
 
-        deliveryrecordsbutton1.setBackground(new java.awt.Color(49, 91, 145));
+        deliveryrecordsbutton1.setBackground(new java.awt.Color(229, 182, 83));
         deliveryrecordsbutton1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        deliveryrecordsbutton1.setForeground(java.awt.Color.white);
+        deliveryrecordsbutton1.setForeground(java.awt.Color.black);
+        deliveryrecordsbutton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/delivery-records-active.png"))); // NOI18N
         deliveryrecordsbutton1.setText("Delivery Records");
         deliveryrecordsbutton1.setToolTipText("");
         deliveryrecordsbutton1.setFocusPainted(false);
@@ -220,23 +226,30 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 deliveryrecordsbutton1ActionPerformed(evt);
             }
         });
-        pnlSidebar.add(deliveryrecordsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 350, -1, -1));
+        pnlSidebar.add(deliveryrecordsbutton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 420, -1, -1));
 
         Title1.setBackground(new java.awt.Color(23, 36, 58));
-        Title1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
-        Title1.setForeground(java.awt.Color.white);
+        Title1.setFont(new java.awt.Font("Arial Rounded MT Bold", 0, 18)); // NOI18N
+        Title1.setForeground(new java.awt.Color(229, 182, 83));
         Title1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         Title1.setText("TITIKMAN RESTAURANT");
         Title1.setAlignmentY(0.0F);
         Title1.setPreferredSize(new java.awt.Dimension(190, 65));
-        pnlSidebar.add(Title1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 20, 230, -1));
+        pnlSidebar.add(Title1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 100, 230, -1));
 
-        pnlMain.setBackground(new java.awt.Color(243, 246, 250));
+        jSeparator3.setBackground(new java.awt.Color(214, 168, 75));
+        jSeparator3.setForeground(new java.awt.Color(214, 168, 75));
+        pnlSidebar.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 500, 230, 20));
+
+        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/titikman-restaurant-logo.png"))); // NOI18N
+        pnlSidebar.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, -1, -1));
+
+        pnlMain.setBackground(new java.awt.Color(16, 36, 58));
         pnlMain.setPreferredSize(new java.awt.Dimension(1105, 729));
         pnlMain.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         pnlHeader.setBackground(java.awt.Color.white);
-        pnlHeader.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(220, 225, 232)));
+        pnlHeader.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(229, 182, 83), 4, true));
         pnlHeader.setPreferredSize(new java.awt.Dimension(1105, 75));
         pnlHeader.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -323,13 +336,15 @@ public class DeliveryRecords extends javax.swing.JFrame {
 
         lblHeaderTitle.setBackground(java.awt.Color.white);
         lblHeaderTitle.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
-        lblHeaderTitle.setForeground(new java.awt.Color(35, 45, 60));
+        lblHeaderTitle.setForeground(new java.awt.Color(229, 182, 83));
+        lblHeaderTitle.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/delivery-records-icon.png"))); // NOI18N
         lblHeaderTitle.setText("Delivery Record & Reports");
+        lblHeaderTitle.setIconTextGap(10);
         lblHeaderTitle.setPreferredSize(new java.awt.Dimension(350, 30));
-        pnlMain.add(lblHeaderTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 380, 50));
+        pnlMain.add(lblHeaderTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 0, 380, 50));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(229, 182, 83), 4, true));
         jPanel1.setAlignmentX(0.0F);
         jPanel1.setAlignmentY(0.0F);
 
@@ -357,7 +372,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(jLabel3)
                             .addComponent(jLabel8))))
-                .addContainerGap(220, Short.MAX_VALUE))
+                .addContainerGap(216, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -408,7 +423,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
         pnlMain.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(740, 250, 330, 80));
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
+        jPanel3.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(229, 182, 83), 4, true));
         jPanel3.setAlignmentX(0.0F);
         jPanel3.setAlignmentY(0.0F);
 
@@ -427,7 +442,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblOrder_Found, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(order_found))
-                .addContainerGap(209, Short.MAX_VALUE))
+                .addContainerGap(205, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -435,14 +450,14 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 .addGap(15, 15, 15)
                 .addComponent(order_found)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(lblOrder_Found, javax.swing.GroupLayout.DEFAULT_SIZE, 33, Short.MAX_VALUE)
+                .addComponent(lblOrder_Found, javax.swing.GroupLayout.DEFAULT_SIZE, 29, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
         pnlMain.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 250, 320, 80));
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(204, 204, 204)));
+        jPanel4.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(229, 182, 83), 4, true));
 
         jLabel2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel2.setText("Delivery Order Records");
@@ -458,7 +473,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
             }
         });
 
-        btnReceipt1.setBackground(new java.awt.Color(49, 91, 145));
+        btnReceipt1.setBackground(new java.awt.Color(16, 36, 58));
         btnReceipt1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnReceipt1.setForeground(java.awt.Color.white);
         btnReceipt1.setText("View Receipt");
@@ -478,6 +493,9 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 "Order ID", "Customer", "Rider", "Date/Time", "Total"
             }
         ));
+        jTable2.setGridColor(new java.awt.Color(225, 210, 175));
+        jTable2.setSelectionBackground(new java.awt.Color(229, 182, 83));
+        jTable2.setSelectionForeground(new java.awt.Color(16, 36, 58));
         jScrollPane2.setViewportView(jTable2);
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
@@ -489,7 +507,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel2)
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 839, Short.MAX_VALUE)
+                        .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 833, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -504,7 +522,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGap(26, 26, 26)
                         .addComponent(jLabel2)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 24, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 18, Short.MAX_VALUE)
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 252, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(jPanel4Layout.createSequentialGroup()
                         .addGap(69, 69, 69)
@@ -518,11 +536,20 @@ public class DeliveryRecords extends javax.swing.JFrame {
 
         pnlMain.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 360, 1040, 350));
 
-        lblPageDesc1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblPageDesc1.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
         lblPageDesc1.setForeground(new java.awt.Color(120, 130, 145));
         lblPageDesc1.setText("Search delivery record, manage order statuses, and review sales.");
         lblPageDesc1.setPreferredSize(new java.awt.Dimension(650, 25));
         pnlMain.add(lblPageDesc1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 40, 350, 40));
+
+        lblUser.setBackground(java.awt.Color.white);
+        lblUser.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
+        lblUser.setForeground(new java.awt.Color(229, 182, 83));
+        lblUser.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblUser.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/manager-icon.png"))); // NOI18N
+        lblUser.setText("Manager");
+        lblUser.setPreferredSize(new java.awt.Dimension(220, 30));
+        pnlMain.add(lblUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(810, 10, 240, 50));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -646,7 +673,6 @@ public class DeliveryRecords extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Menu;
     private javax.swing.JTextField Search;
-    private javax.swing.JLabel Title;
     private javax.swing.JLabel Title1;
     private javax.swing.JButton btnClear;
     private javax.swing.JButton btnEnd_Date;
@@ -668,6 +694,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
@@ -676,6 +703,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JSeparator jSeparator3;
     private javax.swing.JTable jTable1;
     private javax.swing.JTable jTable2;
     private javax.swing.JLabel lblDelivered_Orders;
@@ -683,6 +711,7 @@ public class DeliveryRecords extends javax.swing.JFrame {
     private javax.swing.JLabel lblHeaderTitle;
     private javax.swing.JLabel lblOrder_Found;
     private javax.swing.JLabel lblPageDesc1;
+    private javax.swing.JLabel lblUser;
     private javax.swing.JButton logoutbutton;
     private javax.swing.JLabel order_found;
     private javax.swing.JPanel pnlHeader;
