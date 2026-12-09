@@ -1,11 +1,6 @@
-
 package rdt;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import javax.swing.JLabel;
@@ -33,18 +28,19 @@ public class DashboardMain {
     private final JScrollPane jScrollPane1;
     private final JPanel pnlTable;
 
-    // File paths
-    private final Path summaryFile = Paths.get("DeliverySummary.txt");
-    private final Path riderFile = Paths.get("RidersInformation.txt");
-    private final Path statusFile = Paths.get("DeliveryStatuses.txt");
-    private final Path orderFile = Paths.get("CustomerOrders.txt");
+    // File-handling classes
+    private final DeliverySummaryFile summaryFile;
+    private final RidersInformationFile riderFile;
+    private final DeliveryStatusesFile statusFile;
+    private final CustomerOrdersFile orderFile;
 
-    // Stores rider names, delivery statuses, and status counts
-    private final HashMap<String, String> riderNames;
-    private final HashMap<String, String> orderStatuses;
+    // Stores rider names and delivery statuses
+    private HashMap<String, String> riderNames;
+    private HashMap<String, String> orderStatuses;
+
     private final HashMap<String, Integer> statusCounts;
 
-    // Receives the components already created in Dashboard JFrame
+    // Receives components from Dashboard JFrame
     public DashboardMain(
             JLabel lblTotalOrdersValue,
             JLabel lblPreparingValue,
@@ -72,6 +68,13 @@ public class DashboardMain {
         this.jScrollPane1 = jScrollPane1;
         this.pnlTable = pnlTable;
 
+        // Initialize file-handling classes
+        summaryFile = new DeliverySummaryFile();
+        riderFile = new RidersInformationFile();
+        statusFile = new DeliveryStatusesFile();
+        orderFile = new CustomerOrdersFile();
+
+        // Initialize HashMaps
         riderNames = new HashMap<String, String>();
         orderStatuses = new HashMap<String, String>();
         statusCounts = new HashMap<String, Integer>();
@@ -91,59 +94,54 @@ public class DashboardMain {
         lblDeliveredValue.setText("0");
         lblSalesValue.setText("₱0.00");
 
-        //HashMap
+        // Initialize HashMap
         statusCounts.clear();
         statusCounts.put("Preparing", 0);
         statusCounts.put("Out for Delivery", 0);
         statusCounts.put("Delivered", 0);
         statusCounts.put("Cancelled", 0);
 
-        try (BufferedReader reader = Files.newBufferedReader(summaryFile)) {
+        try {
 
-            String line = reader.readLine();
+            // Read summary using DeliverySummaryFile
+            String[] data = summaryFile.readSummary();
 
-            if (line != null) {
+            if (data != null && data.length == 5) {
 
-                String[] data = line.split("\\|", -1);
+                int totalOrders = Integer.parseInt(data[0]);
+                int preparing = Integer.parseInt(data[1]);
+                int outForDelivery = Integer.parseInt(data[2]);
+                int delivered = Integer.parseInt(data[3]);
 
-                // Format: total|preparing|outForDelivery|delivered|sales
-                if (data.length == 5) {
+                double totalSales = Double.parseDouble(data[4]);
 
-                    int totalOrders = Integer.parseInt(data[0]);
-                    int preparing = Integer.parseInt(data[1]);
-                    int outForDelivery = Integer.parseInt(data[2]);
-                    int delivered = Integer.parseInt(data[3]);
+                // Display dashboard values
+                lblTotalOrdersValue.setText(String.valueOf(totalOrders));
 
-                    double totalSales = Double.parseDouble(data[4]);
+                lblPreparingValue.setText(String.valueOf(preparing));
 
-                    lblTotalOrdersValue.setText(
-                            String.valueOf(totalOrders));
+                lblOutForDeliveryValue.setText(String.valueOf(outForDelivery));
 
-                    lblPreparingValue.setText(
-                            String.valueOf(preparing));
+                lblDeliveredValue.setText(String.valueOf(delivered));
 
-                    lblOutForDeliveryValue.setText(
-                            String.valueOf(outForDelivery));
+                lblSalesValue.setText(String.format("₱%.2f", totalSales));
 
-                    lblDeliveredValue.setText(
-                            String.valueOf(delivered));
+                // Store status counts
+                statusCounts.put("Preparing", preparing);
+                statusCounts.put("Out for Delivery", outForDelivery);
+                statusCounts.put("Delivered", delivered);
 
-                    lblSalesValue.setText(
-                            String.format("₱%.2f", totalSales));
-
-                    // Store status counts
-                    statusCounts.put("Preparing", preparing);
-                    statusCounts.put("Out for Delivery", outForDelivery);
-                    statusCounts.put("Delivered", delivered);
-
-                    // Update status distribution
-                    updateStatusDistribution(totalOrders);
-                }
+                // Update status distribution
+                updateStatusDistribution(totalOrders);
             }
 
-        } catch (Exception e) {
-            System.out.println("Unable to load dashboard summary: "
-                    + e.getMessage());
+        } catch (IOException e) {
+
+            System.out.println("Unable to load dashboard summary: " + e.getMessage());
+
+        } catch (NumberFormatException e) {
+
+            System.out.println("Invalid dashboard summary: " + e.getMessage());
         }
     }
 
@@ -153,7 +151,6 @@ public class DashboardMain {
         int preparing = statusCounts.get("Preparing");
         int outForDelivery = statusCounts.get("Out for Delivery");
         int delivered = statusCounts.get("Delivered");
-        int cancelled = statusCounts.get("Cancelled");
 
         // Calculate percentages
         double preparingPercent = 0;
@@ -163,22 +160,21 @@ public class DashboardMain {
         if (totalOrders > 0) {
 
             preparingPercent = (preparing * 100.0) / totalOrders;
+
             outForDeliveryPercent = (outForDelivery * 100.0) / totalOrders;
+
             deliveredPercent = (delivered * 100.0) / totalOrders;
         }
 
         // Display count and percentage
         lblPreparingStatus.setText(
-                preparing + " (" +
-                String.format("%.1f", preparingPercent) + "%)");
+                preparing + " (" + String.format("%.1f", preparingPercent) + "%)");
 
         lblOutForDeliveryStatus.setText(
-                outForDelivery + " (" +
-                String.format("%.1f", outForDeliveryPercent) + "%)");
+                outForDelivery + " (" + String.format("%.1f", outForDeliveryPercent) + "%)");
 
         lblDeliveredStatus.setText(
-                delivered + " (" +
-                String.format("%.1f", deliveredPercent) + "%)");
+                delivered + " (" + String.format("%.1f", deliveredPercent) + "%)");
     }
 
     // LOAD RECENT ORDERS
@@ -204,67 +200,28 @@ public class DashboardMain {
         // Set table model
         tblRecentOrders.setModel(model);
         tblRecentOrders.setRowHeight(30);
-        tblRecentOrders.setSelectionMode(
-                ListSelectionModel.SINGLE_SELECTION);
+
+        tblRecentOrders.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
         // Use existing Design-generated scroll pane
         jScrollPane1.setViewportView(tblRecentOrders);
-        jScrollPane1.setColumnHeaderView(
-                tblRecentOrders.getTableHeader());
-
-        // LOAD RIDER NAMES
-        riderNames.clear();
+        jScrollPane1.setColumnHeaderView(tblRecentOrders.getTableHeader());
 
         try {
-            List<String> riderLines = Files.readAllLines(riderFile);
 
-            for (String line : riderLines) {
+            // READ RIDER INFORMATION
+            riderNames = riderFile.readRiders();
 
-                String[] data = line.split("\\|", -1);
+            // READ DELIVERY STATUSES
+            orderStatuses = statusFile.readStatuses();
 
-                if (data.length == 5) {
-                    riderNames.put(
-                            data[0].trim(),
-                            data[1].trim());
-                }
-            }
-
-        } catch (IOException e) {
-            System.out.println("Unable to load rider names: "
-                    + e.getMessage());
-        }
-
-        // LOAD DELIVERY STATUSES
-        orderStatuses.clear();
-
-        try {
-            List<String> statusLines = Files.readAllLines(statusFile);
-
-            for (String line : statusLines) {
-
-                String[] data = line.split("\\|", -1);
-
-                if (data.length == 2) {
-                    orderStatuses.put(
-                            data[0].trim(),
-                            data[1].trim());
-                }
-            }
-
-        } catch (IOException e) {
-            System.out.println("Unable to load delivery statuses: "
-                    + e.getMessage());
-        }
-
-        // READ DELIVERY ORDERS
-        try {
-            List<String> orders = Files.readAllLines(orderFile);
+            // READ CUSTOMER ORDERS
+            List<String> orders = orderFile.readOrders();
 
             int count = 0;
 
-            // Read the latest five orders
-            for (int i = orders.size() - 1;
-                    i >= 0 && count < 5; i--) {
+            // Read the latest 10 orders
+            for (int i = orders.size() - 1; i >= 0 && count < 10; i--) {
 
                 String[] data = orders.get(i).split("\\|", -1);
 
@@ -277,12 +234,13 @@ public class DashboardMain {
 
                     double total = Double.parseDouble(data[8].trim());
 
-                    String rider = riderNames.getOrDefault(
-                            riderID, "Unassigned");
+                    // Retrieve rider name
+                    String rider = riderNames.getOrDefault(riderID, "Unassigned");
 
-                    String status = orderStatuses.getOrDefault(
-                            orderID, "Preparing");
+                    // Retrieve delivery status
+                    String status = orderStatuses.getOrDefault(orderID, "Preparing");
 
+                    // Add order to table
                     model.addRow(new Object[]{
                         orderID,
                         customer,
@@ -297,12 +255,12 @@ public class DashboardMain {
             }
 
         } catch (IOException e) {
-            System.out.println("Unable to load recent orders: "
-                    + e.getMessage());
+
+            System.out.println("Unable to load recent orders: " + e.getMessage());
 
         } catch (NumberFormatException e) {
-            System.out.println("Invalid order total: "
-                    + e.getMessage());
+
+            System.out.println("Invalid order information: " + e.getMessage());
         }
 
         // Refresh existing components

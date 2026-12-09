@@ -4,14 +4,20 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import javax.swing.Timer;
+import javax.swing.JOptionPane;
+import java.time.LocalDateTime;
 
 public class Login extends javax.swing.JFrame {
+
+    private FileHandlerLogin fileHandler;
 
     public Login() {
         initComponents();
 
+        fileHandler = new FileHandlerLogin();
+
         DateTimeFormatter time = DateTimeFormatter.ofPattern("hh:mm:ss a");
-        DateTimeFormatter date = DateTimeFormatter.ofPattern("MMM dd, yyy");
+        DateTimeFormatter date = DateTimeFormatter.ofPattern("MMM dd, yyyy");
 
         Timer timer = new Timer(1000, e -> {
             String currentTime = LocalTime.now().format(time);
@@ -25,6 +31,7 @@ public class Login extends javax.swing.JFrame {
 
         date2.setInitialDelay(0);
         date2.start();
+
         timer.setInitialDelay(0);
         timer.start();
 
@@ -257,16 +264,50 @@ public class Login extends javax.swing.JFrame {
             return;
         }
 
-        if (username.equals("RestaurantAdmin") && password.equals("123456")) {
+        //Checks the credentials 
+        if (fileHandler.checkCredentials(username, password)) {
 
-            Dashboard db = new Dashboard();
-            db.setVisible(true);
+            // Gets the current date and time
+            DateTimeFormatter formatter
+                    = DateTimeFormatter.ofPattern("MMMM dd, yyyy 'at' hh:mm:ss a");
 
-            this.dispose();
+            String currentDateTime = LocalDateTime.now().format(formatter);
+
+            //Date and time confirmation
+            int choice = JOptionPane.showConfirmDialog(
+                    this,
+                    "Today is " + currentDateTime
+                    + "\n\nIs this date and time correct?",
+                    "Date and Time Confirmation",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.QUESTION_MESSAGE
+            );
+
+            if (choice == JOptionPane.YES_OPTION) {
+
+                //Proceeds to Dashboard
+                Dashboard db = new Dashboard();
+                db.setVisible(true);
+
+                this.dispose();
+
+            } else {
+
+                //Reminder to change local time settings
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Please change your local time settings.",
+                        "Date and Time Reminder",
+                        JOptionPane.WARNING_MESSAGE
+                );
+
+            }
+
         } else {
-            error.setText("Incorrect Username/Password");
 
+            error.setText("Incorrect Username/Password");
             enterPassword.setText("");
+
         }
 
     }//GEN-LAST:event_jButton1ActionPerformed

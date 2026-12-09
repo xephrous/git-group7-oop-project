@@ -58,6 +58,7 @@ public class Dashboard extends javax.swing.JFrame {
         lblTblTitle = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblRecentOrders = new javax.swing.JTable();
+        lblTblTitle1 = new javax.swing.JLabel();
         pnlForm1 = new javax.swing.JPanel();
         lblRiderName1 = new javax.swing.JLabel();
         pnlForm2 = new javax.swing.JPanel();
@@ -271,11 +272,20 @@ public class Dashboard extends javax.swing.JFrame {
         lblTableTitle.setPreferredSize(new java.awt.Dimension(300, 25));
         pnlTable.add(lblTableTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 331, -1, -1));
 
-        lblTblTitle.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
-        lblTblTitle.setForeground(new java.awt.Color(35, 45, 60));
-        lblTblTitle.setText("Recent Delivery Orders");
+        lblTblTitle.setBackground(new java.awt.Color(0, 51, 102));
+        lblTblTitle.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblTblTitle.setForeground(new java.awt.Color(255, 255, 255));
+        lblTblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTblTitle.setText(" Records");
+        lblTblTitle.setBorder(javax.swing.BorderFactory.createEtchedBorder(javax.swing.border.EtchedBorder.RAISED));
+        lblTblTitle.setOpaque(true);
         lblTblTitle.setPreferredSize(new java.awt.Dimension(250, 25));
-        pnlTable.add(lblTblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 180, -1));
+        lblTblTitle.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblTblTitleMouseClicked(evt);
+            }
+        });
+        pnlTable.add(lblTblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(910, 10, 80, -1));
 
         tblRecentOrders.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblRecentOrders.setForeground(new java.awt.Color(102, 102, 102));
@@ -293,6 +303,12 @@ public class Dashboard extends javax.swing.JFrame {
         jScrollPane1.setViewportView(tblRecentOrders);
 
         pnlTable.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 41, 1010, 220));
+
+        lblTblTitle1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        lblTblTitle1.setForeground(new java.awt.Color(35, 45, 60));
+        lblTblTitle1.setText("Recent Delivery Orders");
+        lblTblTitle1.setPreferredSize(new java.awt.Dimension(250, 25));
+        pnlTable.add(lblTblTitle1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 180, -1));
 
         pnlMain.add(pnlTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 435, -1, 270));
 
@@ -507,6 +523,13 @@ public class Dashboard extends javax.swing.JFrame {
         this.dispose();
     }//GEN-LAST:event_ridermanagementbuttonActionPerformed
 
+    private void lblTblTitleMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblTblTitleMouseClicked
+         DeliveryRecords records = new DeliveryRecords();
+        records.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_lblTblTitleMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -575,6 +598,7 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JLabel lblSalesValue;
     private javax.swing.JLabel lblTableTitle;
     private javax.swing.JLabel lblTblTitle;
+    private javax.swing.JLabel lblTblTitle1;
     private javax.swing.JLabel lblTotalOrdersValue;
     private javax.swing.JLabel lblUser;
     private javax.swing.JButton logoutbutton;
