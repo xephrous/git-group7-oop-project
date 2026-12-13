@@ -274,17 +274,17 @@ public class Dashboard extends javax.swing.JFrame {
         pnlForm.setPreferredSize(new java.awt.Dimension(1035, 190));
         pnlForm.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblRiderName.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblRiderName.setForeground(new java.awt.Color(102, 102, 102));
+        lblRiderName.setFont(new java.awt.Font("Arial", 3, 18)); // NOI18N
+        lblRiderName.setForeground(new java.awt.Color(35, 45, 60));
         lblRiderName.setText("Delivered");
         lblRiderName.setPreferredSize(new java.awt.Dimension(150, 25));
-        pnlForm.add(lblRiderName, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 74, -1));
+        pnlForm.add(lblRiderName, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 90, -1));
 
-        lblDeliveredValue.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblDeliveredValue.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lblDeliveredValue.setForeground(new java.awt.Color(0, 0, 0));
-        pnlForm.add(lblDeliveredValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 200, 70));
+        pnlForm.add(lblDeliveredValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 200, 70));
 
-        pnlMain.add(pnlForm, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 190, 240, 110));
+        pnlMain.add(pnlForm, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 190, 240, 130));
 
         pnlTable.setBackground(new java.awt.Color(255, 255, 255));
         pnlTable.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(229, 182, 83), 4, true));
@@ -298,7 +298,7 @@ public class Dashboard extends javax.swing.JFrame {
         pnlTable.add(lblTableTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 331, -1, -1));
 
         lblTblTitle.setBackground(new java.awt.Color(0, 51, 102));
-        lblTblTitle.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblTblTitle.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblTblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblTblTitle.setText(" View Records");
@@ -310,9 +310,9 @@ public class Dashboard extends javax.swing.JFrame {
                 lblTblTitleMouseClicked(evt);
             }
         });
-        pnlTable.add(lblTblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(900, 10, 100, -1));
+        pnlTable.add(lblTblTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(870, 10, 140, -1));
 
-        tblRecentOrders.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
+        tblRecentOrders.setFont(new java.awt.Font("Arial", 0, 18)); // NOI18N
         tblRecentOrders.setForeground(new java.awt.Color(102, 102, 102));
         tblRecentOrders.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -330,26 +330,27 @@ public class Dashboard extends javax.swing.JFrame {
         tblRecentOrders.setSelectionForeground(new java.awt.Color(16, 36, 58));
         jScrollPane1.setViewportView(tblRecentOrders);
 
-        pnlTable.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 980, 190));
+        pnlTable.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 980, 150));
 
-        lblTblTitle1.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
+        lblTblTitle1.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lblTblTitle1.setForeground(new java.awt.Color(35, 45, 60));
         lblTblTitle1.setText("Recent Delivery Orders");
         lblTblTitle1.setPreferredSize(new java.awt.Dimension(250, 25));
-        pnlTable.add(lblTblTitle1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 180, -1));
+        pnlTable.add(lblTblTitle1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 230, -1));
 
-        pnlMain.add(pnlTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 460, 1020, 250));
+        pnlMain.add(pnlTable, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 510, 1020, 200));
 
         pnlForm1.setBackground(java.awt.Color.white);
         pnlForm1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(229, 182, 83), 4, true));
         pnlForm1.setPreferredSize(new java.awt.Dimension(1035, 190));
         pnlForm1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblRiderName1.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblRiderName1.setForeground(new java.awt.Color(102, 102, 102));
+        lblRiderName1.setBackground(new java.awt.Color(16, 36, 58));
+        lblRiderName1.setFont(new java.awt.Font("Arial", 3, 18)); // NOI18N
+        lblRiderName1.setForeground(new java.awt.Color(35, 45, 60));
         lblRiderName1.setText("Delivery Status Destribution");
         lblRiderName1.setPreferredSize(new java.awt.Dimension(150, 25));
-        pnlForm1.add(lblRiderName1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 170, -1));
+        pnlForm1.add(lblRiderName1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 270, -1));
 
         pnlForm2.setBackground(java.awt.Color.white);
         pnlForm2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 230, 237)));
@@ -364,82 +365,82 @@ public class Dashboard extends javax.swing.JFrame {
 
         pnlForm1.add(pnlForm2, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 190, 280, 110));
 
-        jLabel3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Out for Delivery:");
-        pnlForm1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 60, 100, 20));
+        pnlForm1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, 150, 20));
 
-        jLabel4.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
         jLabel4.setText("Delivered:");
-        pnlForm1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, 100, 20));
+        pnlForm1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, 100, 20));
 
-        jLabel5.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 0, 0));
         jLabel5.setText("Preparing:");
-        pnlForm1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 100, 20));
+        pnlForm1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 50, 100, 20));
 
-        lblPreparingStatus.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblPreparingStatus.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblPreparingStatus.setForeground(new java.awt.Color(0, 0, 0));
         lblPreparingStatus.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
-        pnlForm1.add(lblPreparingStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 30, 130, 20));
+        pnlForm1.add(lblPreparingStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 50, 130, 20));
 
-        lblOutForDeliveryStatus.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblOutForDeliveryStatus.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblOutForDeliveryStatus.setForeground(new java.awt.Color(0, 0, 0));
         lblOutForDeliveryStatus.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
-        pnlForm1.add(lblOutForDeliveryStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 60, 130, 20));
+        pnlForm1.add(lblOutForDeliveryStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 90, 130, 20));
 
-        lblDeliveredStatus.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        lblDeliveredStatus.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblDeliveredStatus.setForeground(new java.awt.Color(0, 0, 0));
         lblDeliveredStatus.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
-        pnlForm1.add(lblDeliveredStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 90, 130, 20));
+        pnlForm1.add(lblDeliveredStatus, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 130, 130, 20));
 
-        pnlMain.add(pnlForm1, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 320, 500, 120));
+        pnlMain.add(pnlForm1, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 330, 500, 170));
 
         pnlForm3.setBackground(java.awt.Color.white);
         pnlForm3.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(229, 182, 83), 4, true));
         pnlForm3.setPreferredSize(new java.awt.Dimension(1035, 190));
         pnlForm3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblRiderName3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblRiderName3.setForeground(new java.awt.Color(102, 102, 102));
+        lblRiderName3.setFont(new java.awt.Font("Arial", 3, 18)); // NOI18N
+        lblRiderName3.setForeground(new java.awt.Color(35, 45, 60));
         lblRiderName3.setText("Preparing");
         lblRiderName3.setPreferredSize(new java.awt.Dimension(150, 25));
-        pnlForm3.add(lblRiderName3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 74, -1));
+        pnlForm3.add(lblRiderName3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 100, -1));
 
-        lblPreparingValue.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblPreparingValue.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lblPreparingValue.setForeground(new java.awt.Color(0, 0, 0));
-        pnlForm3.add(lblPreparingValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 200, 70));
+        pnlForm3.add(lblPreparingValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 200, 70));
 
-        pnlMain.add(pnlForm3, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 190, 240, 110));
+        pnlMain.add(pnlForm3, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 190, 240, 130));
 
         pnlForm4.setBackground(java.awt.Color.white);
         pnlForm4.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(229, 182, 83), 4, true));
         pnlForm4.setPreferredSize(new java.awt.Dimension(1035, 190));
         pnlForm4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblRiderName4.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblRiderName4.setForeground(new java.awt.Color(102, 102, 102));
+        lblRiderName4.setFont(new java.awt.Font("Arial", 3, 18)); // NOI18N
+        lblRiderName4.setForeground(new java.awt.Color(35, 45, 60));
         lblRiderName4.setText("Out for Delivery");
         lblRiderName4.setPreferredSize(new java.awt.Dimension(150, 25));
-        pnlForm4.add(lblRiderName4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 90, -1));
+        pnlForm4.add(lblRiderName4, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 150, -1));
 
-        lblOutForDeliveryValue.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblOutForDeliveryValue.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lblOutForDeliveryValue.setForeground(new java.awt.Color(0, 0, 0));
-        pnlForm4.add(lblOutForDeliveryValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 200, 70));
+        pnlForm4.add(lblOutForDeliveryValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 200, 70));
 
-        pnlMain.add(pnlForm4, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 190, 240, 110));
+        pnlMain.add(pnlForm4, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 190, 240, 130));
 
         pnlForm5.setBackground(java.awt.Color.white);
         pnlForm5.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(229, 182, 83), 4, true));
         pnlForm5.setPreferredSize(new java.awt.Dimension(1035, 190));
         pnlForm5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblRiderName5.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblRiderName5.setForeground(new java.awt.Color(102, 102, 102));
+        lblRiderName5.setFont(new java.awt.Font("Arial", 3, 18)); // NOI18N
+        lblRiderName5.setForeground(new java.awt.Color(35, 45, 60));
         lblRiderName5.setText("Total Orders");
         lblRiderName5.setPreferredSize(new java.awt.Dimension(150, 25));
-        pnlForm5.add(lblRiderName5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 74, -1));
+        pnlForm5.add(lblRiderName5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 120, -1));
 
         pnlForm6.setBackground(java.awt.Color.white);
         pnlForm6.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 230, 237)));
@@ -454,22 +455,22 @@ public class Dashboard extends javax.swing.JFrame {
 
         pnlForm5.add(pnlForm6, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 190, 280, 110));
 
-        lblTotalOrdersValue.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblTotalOrdersValue.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lblTotalOrdersValue.setForeground(new java.awt.Color(0, 0, 0));
-        pnlForm5.add(lblTotalOrdersValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 200, 70));
+        pnlForm5.add(lblTotalOrdersValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 200, 70));
 
-        pnlMain.add(pnlForm5, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 190, 240, 110));
+        pnlMain.add(pnlForm5, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 190, 240, 130));
 
         pnlForm7.setBackground(java.awt.Color.white);
         pnlForm7.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(229, 182, 83), 4, true));
         pnlForm7.setPreferredSize(new java.awt.Dimension(1035, 190));
         pnlForm7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblRiderName7.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblRiderName7.setForeground(new java.awt.Color(102, 102, 102));
+        lblRiderName7.setFont(new java.awt.Font("Arial", 3, 18)); // NOI18N
+        lblRiderName7.setForeground(new java.awt.Color(35, 45, 60));
         lblRiderName7.setText("Total Delivered Sales");
         lblRiderName7.setPreferredSize(new java.awt.Dimension(150, 25));
-        pnlForm7.add(lblRiderName7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 140, -1));
+        pnlForm7.add(lblRiderName7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 200, -1));
 
         pnlForm8.setBackground(java.awt.Color.white);
         pnlForm8.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 230, 237)));
@@ -484,11 +485,11 @@ public class Dashboard extends javax.swing.JFrame {
 
         pnlForm7.add(pnlForm8, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 190, 280, 110));
 
-        lblSalesValue.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
+        lblSalesValue.setFont(new java.awt.Font("Arial", 1, 36)); // NOI18N
         lblSalesValue.setForeground(new java.awt.Color(0, 0, 0));
-        pnlForm7.add(lblSalesValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 30, 460, 60));
+        pnlForm7.add(lblSalesValue, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 460, 70));
 
-        pnlMain.add(pnlForm7, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 320, 500, 120));
+        pnlMain.add(pnlForm7, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 330, 500, 170));
 
         pnlHeader1.setBackground(new java.awt.Color(16, 36, 58));
         pnlHeader1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(229, 182, 83), 1, true));
