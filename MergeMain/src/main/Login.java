@@ -1,3 +1,5 @@
+//RENZO PART
+
 package main;
 
 import java.time.LocalDate;
@@ -331,13 +333,9 @@ public class Login extends javax.swing.JFrame {
             );
 
             if (choice == JOptionPane.YES_OPTION) {
-
-                //Proceeds to Dashboard
-                Dashboard db = new Dashboard();
-                db.setVisible(true);
-
-                this.dispose();
-
+                //proceed to Dashboard using CardLayout
+                ConnectFrames.showPage("Dashboard");
+                
             } else {
 
                 //Reminder to change local time settings

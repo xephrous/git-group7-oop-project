@@ -1,6 +1,10 @@
+//RENZO PART
+
 package main;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
 import javax.swing.JLabel;
@@ -8,6 +12,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.ListSelectionModel;
+import javax.swing.Timer;
 import javax.swing.table.DefaultTableModel;
 
 // Handles the Dashboard page without changing its JFrame design
@@ -33,6 +38,7 @@ public class DashboardMain {
     private final RidersInformationFile riderFile;
     private final DeliveryStatusesFile statusFile;
     private final CustomerOrdersFile orderFile;
+    private final JLabel lblDateTime;
 
     // Stores rider names and delivery statuses
     private HashMap<String, String> riderNames;
@@ -52,7 +58,8 @@ public class DashboardMain {
             JLabel lblDeliveredStatus,
             JTable tblRecentOrders,
             JScrollPane jScrollPane1,
-            JPanel pnlTable) {
+            JPanel pnlTable,
+            JLabel lblDateTime) {
 
         this.lblTotalOrdersValue = lblTotalOrdersValue;
         this.lblPreparingValue = lblPreparingValue;
@@ -67,6 +74,7 @@ public class DashboardMain {
         this.tblRecentOrders = tblRecentOrders;
         this.jScrollPane1 = jScrollPane1;
         this.pnlTable = pnlTable;
+        this.lblDateTime = lblDateTime;
 
         // Initialize file-handling classes
         summaryFile = new DeliverySummaryFile();
@@ -81,7 +89,20 @@ public class DashboardMain {
 
         // Load dashboard information
         loadDashboardSummary();
+        startDateTime();
         loadRecentOrders();
+    }
+    
+    private void startDateTime(){
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM dd, yyyy | hh:mm:ss a");
+
+        Timer timer = new Timer(1000, e -> {
+            LocalDateTime now = LocalDateTime.now();
+            lblDateTime.setText(now.format(formatter));
+        });
+
+        lblDateTime.setText(LocalDateTime.now().format(formatter));
+        timer.start();
     }
 
     // LOAD DASHBOARD SUMMARY

@@ -1,3 +1,5 @@
+//CHRISTIAN AMBROCIO PART
+
 /*
 !!! CHANGE THIS INTO UR PROJECT PACKAGE BEFORE MAKING UR PARTS!!!
 */
@@ -24,6 +26,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.Timer;
 
 public class CDOMain {
 
@@ -42,6 +45,12 @@ public class CDOMain {
     private final JLabel lblTotalItems;
     private final JLabel lblDeliveryFee;
     private final JLabel lblTotalAmount;
+    private final JLabel lblProduct1;
+    private final JLabel lblProduct2;
+    private final JLabel lblProduct3;
+    private final JLabel lblProduct4;
+    private final JLabel lblProduct5;
+    private final JLabel lblDateTime;
 
     //store the order items currently being prepared
     private final ArrayList<CDOGettersSetters.OrderItem> orderItems;
@@ -60,7 +69,7 @@ public class CDOMain {
     //delivery fee is statuc so its 50
     private final double staticFee = 50.00;
 
-    // Constructor: receives the components from CDOFrame.
+    //constructor: receives the components from CDOFrame
     public CDOMain(JTextField txtCustomerName,
             JTextField txtContactNum,
             JTextField txtAddress,
@@ -74,7 +83,14 @@ public class CDOMain {
             JButton btnClearForm,
             JLabel lblTotalItems,
             JLabel lblDeliveryFee,
-            JLabel lblTotalAmount){
+            JLabel lblTotalAmount,
+            JLabel lblProduct1,
+            JLabel lblProduct2,
+            JLabel lblProduct3,
+            JLabel lblProduct4,
+            JLabel lblProduct5,
+            JLabel lblDateTime)
+    {
 
         this.txtCustomerName = txtCustomerName;
         this.txtContactNum = txtContactNum;
@@ -90,8 +106,14 @@ public class CDOMain {
         this.lblTotalItems = lblTotalItems;
         this.lblDeliveryFee = lblDeliveryFee;
         this.lblTotalAmount = lblTotalAmount;
+        this.lblProduct1 = lblProduct1;
+        this.lblProduct2 = lblProduct2;
+        this.lblProduct3 = lblProduct3;
+        this.lblProduct4 = lblProduct4;
+        this.lblProduct5 = lblProduct5;
+        this.lblDateTime = lblDateTime;
 
-        orderItems = new ArrayList<CDOGettersSetters.OrderItem>();
+        orderItems = new ArrayList<CDOGettersSetters.OrderItem>();  //used to store multiple items in one order
         riderMap = new HashMap<String, RiderGettersSetters>();
         riderOrderCount = new HashMap<String, Integer>();
 
@@ -109,21 +131,37 @@ public class CDOMain {
         loadRiders();
         connectBtns();
         updateSum();
+        startDateTime();
     }
+    
+    //display the current date and time
+    private void startDateTime(){
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM dd, yyyy | hh:mm:ss a");
 
+        Timer timer = new Timer(1000, e -> {
+            LocalDateTime now = LocalDateTime.now();
+            lblDateTime.setText(now.format(formatter));
+        });
+
+        lblDateTime.setText(LocalDateTime.now().format(formatter));
+        timer.start();
+    }
+    
     //setting the columns for the Order Items table
     private void setItemTbl(){
+
         DefaultTableModel model = new DefaultTableModel(
                 new Object[]{
-                    "Product ID", 
-                    "Product Name", 
+                    "Product ID",
+                    "Product Name",
                     "Price",
-                    "Quantity", 
-                    "Subtotal", 
-                    "Action"}, 0) {
-                        
+                    "Quantity",
+                    "Subtotal",
+                    "Action"
+                }, 0) {
+
             @Override
-            public boolean isCellEditable(int row, int column){
+            public boolean isCellEditable(int row, int column) {
                 return false;
             }
         };
@@ -132,20 +170,56 @@ public class CDOMain {
         tblItems.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tblItems.setRowHeight(25);
 
-        //clicking the Action column removes that item from the order
         tblItems.addMouseListener(new java.awt.event.MouseAdapter(){
-            
+
             @Override
             public void mouseClicked(java.awt.event.MouseEvent evt){
+
                 int row = tblItems.rowAtPoint(evt.getPoint());
                 int column = tblItems.columnAtPoint(evt.getPoint());
 
                 if (row >= 0 && column == 5) {
-                    removeItem(row);
+                    showItemActions(row);
                 }
             }
         });
     }
+
+    //setting the columns for the Order Items table
+//    private void setItemTbl(){
+//        DefaultTableModel model = new DefaultTableModel(
+//                new Object[]{
+//                    "Product ID", 
+//                    "Product Name", 
+//                    "Price",
+//                    "Quantity", 
+//                    "Subtotal", 
+//                    "Action"}, 0) {
+//                        
+//            @Override
+//            public boolean isCellEditable(int row, int column){
+//                return false;
+//            }
+//        };
+//
+//        tblItems.setModel(model);
+//        tblItems.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+//        tblItems.setRowHeight(25);
+//
+//        //clicking the Action column removes that item from the order
+//        tblItems.addMouseListener(new java.awt.event.MouseAdapter(){
+//            
+//            @Override
+//            public void mouseClicked(java.awt.event.MouseEvent evt){
+//                int row = tblItems.rowAtPoint(evt.getPoint());
+//                int column = tblItems.columnAtPoint(evt.getPoint());
+//
+//                if (row >= 0 && column == 5) {
+//                    removeItem(row);
+//                }
+//            }
+//        });
+//    }
 
     //setting the columns for the Assign Delivery Rider table
     private void setRiderTbl(){
@@ -319,6 +393,20 @@ public class CDOMain {
                 return;
             }
 
+            int currentTotalQuantity = 0;
+
+            for (CDOGettersSetters.OrderItem existingItem : orderItems){
+                currentTotalQuantity += existingItem.getQuantity();
+            }
+
+            if (currentTotalQuantity + quantity > 5){
+                JOptionPane.showMessageDialog(null, "Maximum order quantity is 5 pieces.\n"
+                        + "Current quantity: " + currentTotalQuantity + "\n"
+                        + "You can only add "
+                        + (5 - currentTotalQuantity) + " more piece(s).");
+                return;
+            }
+
         }catch (NumberFormatException e){
             JOptionPane.showMessageDialog(null, "Quantity must be a whole number.");
             return;
@@ -353,7 +441,7 @@ public class CDOMain {
                 String.format("₱%.2f", price),
                 quantity,
                 String.format("₱%.2f", item.getItemSubtotal()),
-                "Remove"
+                "Edit / Remove"
             });
 
             txtQuantity.setText("1");
@@ -361,6 +449,11 @@ public class CDOMain {
 
         }catch (NumberFormatException e){
             JOptionPane.showMessageDialog(null, "The product price is not a valid number.");
+        }
+        
+        if (orderItems.size() >= 5){
+            JOptionPane.showMessageDialog(null, "You can only add a maximum of 5 products per order.");
+            return;
         }
     }
 
@@ -373,6 +466,135 @@ public class CDOMain {
             model.removeRow(row);
 
             updateSum();
+        }
+    }
+    
+    private void showItemActions(int row) {
+
+        String[] options = {"Edit", "Remove", "Cancel"};
+
+        int choice = JOptionPane.showOptionDialog(
+                null,
+                "What would you like to do with this product?",
+                "Product Action",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                options,
+                options[0]
+        );
+
+        if (choice == 0) {
+            editItem(row);
+        } else if (choice == 1) {
+            removeItem(row);
+        }
+    }
+    
+
+    private void editItem(int row){
+        if (row < 0 || row >= orderItems.size()){
+            return;
+        }
+
+        CDOGettersSetters.OrderItem item = orderItems.get(row);
+        JComboBox<String> productChoices = new JComboBox<String>();
+
+        for (int i = 0; i < cmbProduct.getItemCount(); i++){
+            productChoices.addItem(cmbProduct.getItemAt(i));
+        }
+
+        for (int i = 0; i < productChoices.getItemCount(); i++){
+            String product = productChoices.getItemAt(i);
+            String[] data = product.split("\\|", -1);
+
+            if (data.length == 3 && data[0].trim().equals(item.getProductId())){
+                productChoices.setSelectedIndex(i);
+                break;
+            }
+        }
+
+        int productResult = JOptionPane.showConfirmDialog(
+                null,
+                productChoices,
+                "Edit Product",
+                JOptionPane.OK_CANCEL_OPTION
+        );
+
+        if (productResult != JOptionPane.OK_OPTION){
+            return;
+        }
+
+        String quantityText = JOptionPane.showInputDialog(null, "Enter the new quantity:", item.getQuantity());
+
+        if (quantityText == null){
+            return;
+        }
+
+        int newQuantity;
+
+        try{
+            newQuantity = Integer.parseInt(quantityText.trim());
+            if (newQuantity < 1){
+                JOptionPane.showMessageDialog(null, "Quantity must be at least 1.");
+                return;
+            }
+
+        }catch (NumberFormatException e){
+            JOptionPane.showMessageDialog(null, "Quantity must be a whole number.");
+            return;
+        }
+
+        int otherQuantity = 0;
+
+        for (int i = 0; i < orderItems.size(); i++){
+            if (i != row){
+                otherQuantity += orderItems.get(i).getQuantity();
+            }
+        }
+
+        if (otherQuantity + newQuantity > 5){
+            JOptionPane.showMessageDialog(null,
+                    "Maximum order quantity is 5 pieces.\n"
+                    + "Other products already have: " + otherQuantity
+                    + " piece(s).\n"
+                    + "You can only set this product to "
+                    + (5 - otherQuantity) + " piece(s).");
+            return;
+        }
+
+        String productText = productChoices.getSelectedItem().toString();
+        String[] productData = productText.split("\\|", -1);
+
+        if (productData.length != 3){
+            JOptionPane.showMessageDialog(null, "Invalid product information.");
+            return;
+        }
+
+        try{
+
+            String productId = productData[0].trim();
+            String productName = productData[1].trim();
+            double price = Double.parseDouble(productData[2].trim());
+
+            item.setProductId(productId);
+            item.setProductName(productName);
+            item.setUnitPrice(price);
+            item.setQuantity(newQuantity);
+
+            DefaultTableModel model = (DefaultTableModel) tblItems.getModel();
+
+            model.setValueAt(productId, row, 0);
+            model.setValueAt(productName, row, 1);
+            model.setValueAt(String.format("₱%.2f", price), row, 2);
+            model.setValueAt(newQuantity, row, 3);
+            model.setValueAt(String.format("₱%.2f", item.getItemSubtotal()), row, 4);
+
+            model.setValueAt("Edit / Remove", row, 5);
+            updateSum();
+
+        }catch (NumberFormatException e){
+            JOptionPane.showMessageDialog(null, "Invalid product price.");
         }
     }
 
@@ -391,6 +613,30 @@ public class CDOMain {
         lblTotalItems.setText(String.valueOf(totalItems));
         lblDeliveryFee.setText(String.format("₱%.2f", staticFee));
         lblTotalAmount.setText(String.format("₱%.2f", totalAmount));
+        updateProductSummary();
+    }
+    
+    private void updateProductSummary(){
+        lblProduct1.setText("");
+        lblProduct2.setText("");
+        lblProduct3.setText("");
+        lblProduct4.setText("");
+        lblProduct5.setText("");
+
+
+        JLabel[] productLabels = {
+            lblProduct1,
+            lblProduct2,
+            lblProduct3,
+            lblProduct4,
+            lblProduct5
+        };
+
+        for (int i = 0; i < orderItems.size(); i++) {
+            CDOGettersSetters.OrderItem item = orderItems.get(i);
+            String productText = item.getQuantity() + " x " + item.getProductName();
+            productLabels[i].setText(productText);
+        }
     }
 
     //select one rider from the rider table

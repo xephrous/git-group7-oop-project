@@ -1,3 +1,5 @@
+//CHRISTIAN AMBROCIO PART
+
 /*
 !!! CHANGE THIS INTO UR PROJECT PACKAGE BEFORE MAKING UR PARTS!!!
 */
@@ -13,13 +15,17 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.Timer;
 import javax.swing.table.DefaultTableModel;
 
 public class RiderMain{
@@ -33,6 +39,7 @@ public class RiderMain{
     private final JButton btnEdit;
     private final JButton btnDelete;
     private final JButton btnClear;
+    private final JLabel lblDateTime;
 
     //keeps all rider records while the program is running
     private final ArrayList<RiderGettersSetters> riderList;
@@ -63,7 +70,8 @@ public class RiderMain{
             JButton btnAdd, 
             JButton btnEdit, 
             JButton btnDelete, 
-            JButton btnClear) {
+            JButton btnClear,
+            JLabel lblDateTime) {
 
         //connect the text fields and buttons
         this.txtRiderName = txtRiderName;
@@ -76,6 +84,7 @@ public class RiderMain{
         this.originalEditTextColor = btnEdit.getForeground();
         this.btnDelete = btnDelete;
         this.btnClear = btnClear;
+        this.lblDateTime = lblDateTime;
 
         //list and map that will hold rider information
         riderList = new ArrayList<RiderGettersSetters>();
@@ -88,9 +97,23 @@ public class RiderMain{
         nextRiderId = 1;
         setUpTable();
         connectButtons();
+        startDateTime();
 
         //load saved riders when the Rider Management page opens
         loadRiders();
+    }
+    
+    //display the current date and time
+    private void startDateTime(){
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMMM dd, yyyy | hh:mm:ss a");
+
+        Timer timer = new Timer(1000, e -> {
+            LocalDateTime now = LocalDateTime.now();
+            lblDateTime.setText(now.format(formatter));
+        });
+
+        lblDateTime.setText(LocalDateTime.now().format(formatter));
+        timer.start();
     }
     
     //main method opens the Rider Management window for testing

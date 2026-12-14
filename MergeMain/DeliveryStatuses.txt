@@ -1,4 +1,7 @@
-ORD-001|Out for Delivery
+ORD-001|Preparing
 ORD-002|Cancelled
 ORD-003|Delivered
 ORD-004|Delivered
+ORD-005|Delivered
+ORD-006|Preparing
+ORD-007|Preparing

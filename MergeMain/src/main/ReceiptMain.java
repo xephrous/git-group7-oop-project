@@ -1,3 +1,5 @@
+//LEEJOE PART
+
 /*
 !!! CHANGE THIS INTO UR PROJECT PACKAGE BEFORE MAKING UR PARTS!!!
 */
@@ -6,12 +8,6 @@ package main;
 !!! CHANGE THIS INTO UR PROJECT PACKAGE BEFORE MAKING UR PARTS!!!
 */
 
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.print.PageFormat;
-import java.awt.print.Printable;
-import java.awt.print.PrinterException;
-import java.awt.print.PrinterJob;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -27,7 +23,7 @@ public class ReceiptMain {
 
     //JFrame and receipt components
     private final JFrame receiptFrame;
-    private final JPanel pnlReceipt;
+//    private final JPanel pnlReceipt;
     private final JLabel lblID;
     private final JLabel lblCustomerName;
     private final JLabel lblRiderName;
@@ -38,7 +34,7 @@ public class ReceiptMain {
     private final JLabel lblDeliveryFee;
     private final JLabel lblTotal;
     private final JLabel lblReceiptStatus;
-    private final JButton btnPrintReceipt;
+//    private final JButton btnPrintReceipt;
     private final JButton btnClose;
 
     //receives the components from CustomerReceipt
@@ -55,11 +51,11 @@ public class ReceiptMain {
             JLabel lblDeliveryFee,
             JLabel lblTotal,
             JLabel lblReceiptStatus,
-            JButton btnPrintReceipt,
+//            JButton btnPrintReceipt,
             JButton btnClose) {
 
         this.receiptFrame = receiptFrame;
-        this.pnlReceipt = pnlReceipt;
+//        this.pnlReceipt = pnlReceipt;
         this.lblID = lblID;
         this.lblCustomerName = lblCustomerName;
         this.lblRiderName = lblRiderName;
@@ -70,7 +66,7 @@ public class ReceiptMain {
         this.lblDeliveryFee = lblDeliveryFee;
         this.lblTotal = lblTotal;
         this.lblReceiptStatus = lblReceiptStatus;
-        this.btnPrintReceipt = btnPrintReceipt;
+//        this.btnPrintReceipt = btnPrintReceipt;
         this.btnClose = btnClose;
 
         //connect the receipt buttons
@@ -79,7 +75,7 @@ public class ReceiptMain {
 
     //connects the buttons to their functions
     private void connectButtons() {
-        btnPrintReceipt.addActionListener(e -> printReceipt());
+//        btnPrintReceipt.addActionListener(e -> printReceipt());
         btnClose.addActionListener(e -> receiptFrame.dispose());
     }
 
@@ -173,56 +169,56 @@ public class ReceiptMain {
 
     //FOR PRINT RECEIPT
     //opens the printer dialog and prints the receipt panel
-    private void printReceipt() {
-        PrinterJob job = PrinterJob.getPrinterJob();     //create a printer job
-        job.setJobName("Customer Receipt");
-
-        //set the receipt panel as the printable content
-        job.setPrintable(new Printable() {
-            @Override
-            public int print(Graphics graphics,
-                    PageFormat pageFormat, int pageIndex) {
-
-                //print only one page
-                if (pageIndex > 0) {
-                    return Printable.NO_SUCH_PAGE;
-                }
-
-                Graphics2D graphics2D = (Graphics2D) graphics;
-
-                //set the printable position
-                graphics2D.translate(pageFormat.getImageableX(), pageFormat.getImageableY());
-
-                //calculate the scale to fit the receipt on the page
-                double scale = Math.min(pageFormat.getImageableWidth() / pnlReceipt.getWidth(), pageFormat.getImageableHeight() / pnlReceipt.getHeight());
-                graphics2D.scale(scale, scale);
-
-                //print the receipt pane
-                pnlReceipt.printAll(graphics2D);
-                return Printable.PAGE_EXISTS;
-            }
-        });
-
-        //how the printer selection dialog
-        if (job.printDialog()) {
-            //hide the buttons while printing
-            btnPrintReceipt.setVisible(false);
-            btnClose.setVisible(false);
-
-            try {
-                //start printing
-                job.print();
-
-            } catch (PrinterException e) {
-                JOptionPane.showMessageDialog(receiptFrame, "Unable to print the receipt.\n" + e.getMessage());
-
-            } finally {
-                //show the buttons again after printing
-                btnPrintReceipt.setVisible(true);
-                btnClose.setVisible(true);
-            }
-        }
-    }
+//    private void printReceipt() {
+//        PrinterJob job = PrinterJob.getPrinterJob();     //create a printer job
+//        job.setJobName("Customer Receipt");
+//
+//        //set the receipt panel as the printable content
+//        job.setPrintable(new Printable() {
+//            @Override
+//            public int print(Graphics graphics,
+//                    PageFormat pageFormat, int pageIndex) {
+//
+//                //print only one page
+//                if (pageIndex > 0) {
+//                    return Printable.NO_SUCH_PAGE;
+//                }
+//
+//                Graphics2D graphics2D = (Graphics2D) graphics;
+//
+//                //set the printable position
+//                graphics2D.translate(pageFormat.getImageableX(), pageFormat.getImageableY());
+//
+//                //calculate the scale to fit the receipt on the page
+//                double scale = Math.min(pageFormat.getImageableWidth() / pnlReceipt.getWidth(), pageFormat.getImageableHeight() / pnlReceipt.getHeight());
+//                graphics2D.scale(scale, scale);
+//
+//                //print the receipt pane
+//                pnlReceipt.printAll(graphics2D);
+//                return Printable.PAGE_EXISTS;
+//            }
+//        });
+//
+//        //how the printer selection dialog
+//        if (job.printDialog()) {
+//            //hide the buttons while printing
+//            btnPrintReceipt.setVisible(false);
+//            btnClose.setVisible(false);
+//
+//            try {
+//                //start printing
+//                job.print();
+//
+//            } catch (PrinterException e) {
+//                JOptionPane.showMessageDialog(receiptFrame, "Unable to print the receipt.\n" + e.getMessage());
+//
+//            } finally {
+//                //show the buttons again after printing
+//                btnPrintReceipt.setVisible(true);
+//                btnClose.setVisible(true);
+//            }
+//        }
+//    }
     
     public static void main(String[] args) {
         java.awt.EventQueue.invokeLater(new Runnable() {

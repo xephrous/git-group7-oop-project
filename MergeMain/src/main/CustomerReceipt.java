@@ -1,3 +1,5 @@
+//LEEJOE PART
+
 /*
 !!! CHANGE THIS INTO UR PROJECT PACKAGE BEFORE MAKING UR PARTS!!!
 */
@@ -34,7 +36,7 @@ public class CustomerReceipt extends javax.swing.JFrame {
             lblDeliveryFee,
             lblTotal,
             lblReceiptStatus,
-            btnPrintReceipt,
+//            btnPrintReceipt,
             btnClose
         );
     }
@@ -73,7 +75,6 @@ public class CustomerReceipt extends javax.swing.JFrame {
         jSeparator4 = new javax.swing.JSeparator();
         lblReceiptStatus = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
-        btnPrintReceipt = new javax.swing.JButton();
         btnClose = new javax.swing.JButton();
         lblTotal = new javax.swing.JLabel();
         lblDeliveryFee = new javax.swing.JLabel();
@@ -155,16 +156,6 @@ public class CustomerReceipt extends javax.swing.JFrame {
         jLabel1.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
         jLabel1.setText("Thank you for ordering!");
 
-        btnPrintReceipt.setBackground(new java.awt.Color(229, 182, 83));
-        btnPrintReceipt.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnPrintReceipt.setForeground(java.awt.Color.black);
-        btnPrintReceipt.setText("Print Receipt");
-        btnPrintReceipt.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnPrintReceiptActionPerformed(evt);
-            }
-        });
-
         btnClose.setBackground(new java.awt.Color(16, 36, 58));
         btnClose.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnClose.setForeground(new java.awt.Color(255, 255, 255));
@@ -224,10 +215,6 @@ public class CustomerReceipt extends javax.swing.JFrame {
                     .addGroup(pnlReceiptLayout.createSequentialGroup()
                         .addGap(23, 23, 23)
                         .addGroup(pnlReceiptLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                            .addGroup(pnlReceiptLayout.createSequentialGroup()
-                                .addComponent(btnClose, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(btnPrintReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(jSeparator4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(javax.swing.GroupLayout.Alignment.LEADING, pnlReceiptLayout.createSequentialGroup()
@@ -262,7 +249,8 @@ public class CustomerReceipt extends javax.swing.JFrame {
                                     .addComponent(lblRiderName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                                     .addComponent(lblDate, javax.swing.GroupLayout.DEFAULT_SIZE, 159, Short.MAX_VALUE)
                                     .addComponent(lblTime, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(lblCustomerName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                                    .addComponent(lblCustomerName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                            .addComponent(btnClose, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(pnlReceiptLayout.createSequentialGroup()
                         .addGap(21, 21, 21)
                         .addGroup(pnlReceiptLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -334,11 +322,9 @@ public class CustomerReceipt extends javax.swing.JFrame {
                 .addComponent(lblReceiptStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(pnlReceiptLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnPrintReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnClose, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(18, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(btnClose, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(12, Short.MAX_VALUE))
         );
 
         lblReceiptStatus.getAccessibleContext().setAccessibleName("");
@@ -362,10 +348,6 @@ public class CustomerReceipt extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void btnPrintReceiptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPrintReceiptActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_btnPrintReceiptActionPerformed
 
     private void btnCloseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCloseActionPerformed
         // TODO add your handling code here:
@@ -408,7 +390,6 @@ public class CustomerReceipt extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnClose;
-    private javax.swing.JButton btnPrintReceipt;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;

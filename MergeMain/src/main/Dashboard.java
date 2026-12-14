@@ -1,3 +1,5 @@
+//RENZO PART
+
 package main;
 
 public class Dashboard extends javax.swing.JFrame {
@@ -20,7 +22,8 @@ public class Dashboard extends javax.swing.JFrame {
                 lblDeliveredStatus,
                 tblRecentOrders,
                 jScrollPane1,
-                pnlTable
+                pnlTable,
+                lblDateTime
         );
 
         setSize(1366, 768);
@@ -48,6 +51,7 @@ public class Dashboard extends javax.swing.JFrame {
         deliveryrecordsbutton1 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jSeparator3 = new javax.swing.JSeparator();
+        lblDateTime = new javax.swing.JLabel();
         pnlMain = new javax.swing.JPanel();
         pnlHeader = new javax.swing.JPanel();
         lblPageTitle = new javax.swing.JLabel();
@@ -233,7 +237,12 @@ public class Dashboard extends javax.swing.JFrame {
         jSeparator3.setForeground(new java.awt.Color(214, 168, 75));
         pnlSidebar.add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 500, 230, 20));
 
-        getContentPane().add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 730));
+        lblDateTime.setFont(new java.awt.Font("Serif", 0, 16)); // NOI18N
+        lblDateTime.setForeground(new java.awt.Color(229, 182, 83));
+        lblDateTime.setText("MM-dd-yyy || HH:mm:ss");
+        pnlSidebar.add(lblDateTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 520, -1, -1));
+
+        getContentPane().add(pnlSidebar, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 740));
 
         pnlMain.setBackground(new java.awt.Color(16, 36, 58));
         pnlMain.setPreferredSize(new java.awt.Dimension(1105, 729));
@@ -516,7 +525,7 @@ public class Dashboard extends javax.swing.JFrame {
 
         pnlMain.add(pnlHeader1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 90, 1020, 80));
 
-        getContentPane().add(pnlMain, new org.netbeans.lib.awtextra.AbsoluteConstraints(251, 0, -1, 730));
+        getContentPane().add(pnlMain, new org.netbeans.lib.awtextra.AbsoluteConstraints(251, 0, -1, 740));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -526,45 +535,27 @@ public class Dashboard extends javax.swing.JFrame {
     }//GEN-LAST:event_dashboardbuttonActionPerformed
 
     private void logoutbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutbuttonActionPerformed
-        Login lg = new Login();
-        lg.setVisible(true);
-
-        this.dispose();
+        ConnectFrames.showPage("Login");
     }//GEN-LAST:event_logoutbuttonActionPerformed
 
     private void foodmanagementbutton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_foodmanagementbutton2ActionPerformed
-        FoodManagement foodmanage = new FoodManagement();
-        foodmanage.setVisible(true);
-
-        this.dispose();
+        ConnectFrames.showPage("Food");
     }//GEN-LAST:event_foodmanagementbutton2ActionPerformed
 
     private void createdeliverybutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_createdeliverybutton1ActionPerformed
-        CDOFrame cdo = new CDOFrame();
-        cdo.setVisible(true);
-
-        this.dispose();
+        ConnectFrames.showPage("CDO");
     }//GEN-LAST:event_createdeliverybutton1ActionPerformed
 
     private void deliveryrecordsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deliveryrecordsbutton1ActionPerformed
-        DeliveryRecords records = new DeliveryRecords();
-        records.setVisible(true);
-
-        this.dispose();
+        ConnectFrames.showPage("Records");
     }//GEN-LAST:event_deliveryrecordsbutton1ActionPerformed
 
     private void ridermanagementbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ridermanagementbuttonActionPerformed
-        RiderFrame frame = new RiderFrame();
-        frame.setVisible(true);
-
-        this.dispose();
+        ConnectFrames.showPage("Rider");
     }//GEN-LAST:event_ridermanagementbuttonActionPerformed
 
     private void lblTblTitleMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblTblTitleMouseClicked
-         DeliveryRecords records = new DeliveryRecords();
-        records.setVisible(true);
-
-        this.dispose();
+        ConnectFrames.showPage("Records");
     }//GEN-LAST:event_lblTblTitleMouseClicked
 
     /**
@@ -616,6 +607,7 @@ public class Dashboard extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JSeparator jSeparator3;
+    private javax.swing.JLabel lblDateTime;
     private javax.swing.JLabel lblDeliveredStatus;
     private javax.swing.JLabel lblDeliveredValue;
     private javax.swing.JLabel lblOutForDeliveryStatus;

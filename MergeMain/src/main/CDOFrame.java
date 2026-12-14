@@ -1,3 +1,5 @@
+//CHRISTIAN AMBROCIO PART
+
 /*
 !!! CHANGE THIS INTO UR PROJECT PACKAGE BEFORE MAKING UR PARTS!!!
 */
@@ -5,7 +7,10 @@ package main;
 /*
 !!! CHANGE THIS INTO UR PROJECT PACKAGE BEFORE MAKING UR PARTS!!!
 */
-
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import javax.swing.JLabel;
+import javax.swing.Timer;
 /**
  *
  * @author User
@@ -22,12 +27,10 @@ public class CDOFrame extends javax.swing.JFrame {
         setAsterisks();
         
         dashboardbutton1.addActionListener(e -> {
-        Dashboard dashboard = new Dashboard();
-        dashboard.setVisible(true);
-        this.dispose();
-    });
+            ConnectFrames.showPage("Dashboard");
+        });
 
-        // Connect the CDO Frame to its main functions.
+        //connect the CDO Frame to its main functions
         new CDOMain(
             txtCustomerName,
             txtContactNum1,
@@ -42,12 +45,37 @@ public class CDOFrame extends javax.swing.JFrame {
             btnCreateOrder1,
             lblTotalItems,
             lblShippingFee1,
-            lblTotalAmount
+            lblTotalAmount,
+            lblProduct1,
+            lblProduct2,
+            lblProduct3,
+            lblProduct4,
+            lblProduct5,
+            lblDateTime
         );
         
         setSize(1366, 768);
         setLocationRelativeTo(null);
-        setResizable(true);
+        setResizable(false);
+    }
+    
+    private void startDateTime(){
+
+        JLabel lblDateTime = new JLabel();
+
+        lblDateTime.setFont(new java.awt.Font("Arial", 1, 13));
+        lblDateTime.setForeground(new java.awt.Color(229, 182, 83));
+
+        pnlHeader.add(lblDateTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(600, 15, 200, 30));
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMM dd, yyyy | hh:mm:ss a");
+
+        Timer timer = new Timer(1000, e -> {
+            lblDateTime.setText(LocalDateTime.now().format(formatter));
+        });
+
+        timer.start();
+        lblDateTime.setText(LocalDateTime.now().format(formatter));
     }
     
     public void setAsterisks() {
@@ -79,6 +107,7 @@ public class CDOFrame extends javax.swing.JFrame {
         Title1 = new javax.swing.JLabel();
         jSeparator3 = new javax.swing.JSeparator();
         jLabel1 = new javax.swing.JLabel();
+        lblDateTime = new javax.swing.JLabel();
         pnlMain = new javax.swing.JPanel();
         pnlHeader = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
@@ -116,6 +145,11 @@ public class CDOFrame extends javax.swing.JFrame {
         lblOrderSummaryTitle = new javax.swing.JLabel();
         btnCreateOrder = new javax.swing.JButton();
         btnCreateOrder1 = new javax.swing.JButton();
+        lblProduct1 = new javax.swing.JLabel();
+        lblProduct2 = new javax.swing.JLabel();
+        lblProduct3 = new javax.swing.JLabel();
+        lblProduct4 = new javax.swing.JLabel();
+        lblProduct5 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
@@ -179,7 +213,7 @@ public class CDOFrame extends javax.swing.JFrame {
                 logoutbuttonActionPerformed(evt);
             }
         });
-        pnlSidebar.add(logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 660, 120, -1));
+        pnlSidebar.add(logoutbutton, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 660, 120, -1));
 
         foodmanagementbutton2.setBackground(new java.awt.Color(23, 36, 58));
         foodmanagementbutton2.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
@@ -251,6 +285,11 @@ public class CDOFrame extends javax.swing.JFrame {
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/icons/titikman-restaurant-logo.png"))); // NOI18N
         pnlSidebar.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 10, -1, -1));
 
+        lblDateTime.setFont(new java.awt.Font("Serif", 0, 16)); // NOI18N
+        lblDateTime.setForeground(new java.awt.Color(229, 182, 83));
+        lblDateTime.setText("MM-dd-yyy || HH:mm:ss");
+        pnlSidebar.add(lblDateTime, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 520, -1, -1));
+
         pnlMain.setBackground(new java.awt.Color(16, 36, 58));
         pnlMain.setForeground(new java.awt.Color(16, 36, 58));
         pnlMain.setPreferredSize(new java.awt.Dimension(1105, 729));
@@ -291,26 +330,26 @@ public class CDOFrame extends javax.swing.JFrame {
         pnlCustomer.setPreferredSize(new java.awt.Dimension(1052, 137));
         pnlCustomer.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblCustomerTitle.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        lblCustomerTitle.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lblCustomerTitle.setForeground(new java.awt.Color(25, 44, 69));
         lblCustomerTitle.setText("Customer Information");
         lblCustomerTitle.setPreferredSize(new java.awt.Dimension(300, 22));
         pnlCustomer.add(lblCustomerTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 15, -1, -1));
 
-        lblAddress.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        lblAddress.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lblAddress.setForeground(new java.awt.Color(90, 110, 135));
         lblAddress.setText("Delivery Address");
         pnlCustomer.add(lblAddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(704, 48, -1, -1));
 
         txtAddress.setBackground(java.awt.Color.white);
-        txtAddress.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        txtAddress.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtAddress.setForeground(new java.awt.Color(50, 60, 78));
         txtAddress.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(210, 218, 228)));
         txtAddress.setPreferredSize(new java.awt.Dimension(328, 35));
         pnlCustomer.add(txtAddress, new org.netbeans.lib.awtextra.AbsoluteConstraints(704, 67, -1, -1));
 
         txtCustomerName.setBackground(java.awt.Color.white);
-        txtCustomerName.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        txtCustomerName.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtCustomerName.setForeground(new java.awt.Color(50, 60, 78));
         txtCustomerName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(210, 218, 228)));
         txtCustomerName.setPreferredSize(new java.awt.Dimension(328, 35));
@@ -318,18 +357,18 @@ public class CDOFrame extends javax.swing.JFrame {
         pnlCustomer.add(txtCustomerName, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 67, -1, -1));
 
         txtContactNum1.setBackground(java.awt.Color.white);
-        txtContactNum1.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        txtContactNum1.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtContactNum1.setForeground(new java.awt.Color(50, 60, 78));
         txtContactNum1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(210, 218, 228)));
         txtContactNum1.setPreferredSize(new java.awt.Dimension(328, 35));
         pnlCustomer.add(txtContactNum1, new org.netbeans.lib.awtextra.AbsoluteConstraints(361, 67, -1, -1));
 
-        lblCustomerName1.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        lblCustomerName1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lblCustomerName1.setForeground(new java.awt.Color(90, 110, 135));
         lblCustomerName1.setText("Customer Name");
         pnlCustomer.add(lblCustomerName1, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 48, -1, -1));
 
-        lblContactNum1.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        lblContactNum1.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lblContactNum1.setForeground(new java.awt.Color(90, 110, 135));
         lblContactNum1.setText("Contact Number");
         pnlCustomer.add(lblContactNum1, new org.netbeans.lib.awtextra.AbsoluteConstraints(361, 48, -1, -1));
@@ -340,12 +379,12 @@ public class CDOFrame extends javax.swing.JFrame {
         pnlItems.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(214, 168, 75), 4, true));
         pnlItems.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblProduct.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        lblProduct.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lblProduct.setForeground(new java.awt.Color(90, 110, 135));
         lblProduct.setText("Select Product");
         pnlItems.add(lblProduct, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 38, 200, 18));
 
-        cmbProduct.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        cmbProduct.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbProduct.setForeground(java.awt.Color.black);
         cmbProduct.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Product" }));
         cmbProduct.addActionListener(new java.awt.event.ActionListener() {
@@ -355,20 +394,20 @@ public class CDOFrame extends javax.swing.JFrame {
         });
         pnlItems.add(cmbProduct, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 57, 480, 30));
 
-        lblQuantity.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        lblQuantity.setFont(new java.awt.Font("Arial", 0, 16)); // NOI18N
         lblQuantity.setForeground(new java.awt.Color(90, 110, 135));
         lblQuantity.setText("Quantity");
         pnlItems.add(lblQuantity, new org.netbeans.lib.awtextra.AbsoluteConstraints(515, 38, 120, 18));
 
         txtQuantity.setBackground(java.awt.Color.white);
-        txtQuantity.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        txtQuantity.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtQuantity.setForeground(new java.awt.Color(50, 60, 78));
         txtQuantity.setText("1");
         txtQuantity.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(225, 230, 239)));
         txtQuantity.setSelectedTextColor(new java.awt.Color(0, 0, 0));
         pnlItems.add(txtQuantity, new org.netbeans.lib.awtextra.AbsoluteConstraints(515, 57, 110, 30));
 
-        tblItems.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        tblItems.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblItems.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
@@ -389,10 +428,10 @@ public class CDOFrame extends javax.swing.JFrame {
 
         pnlItems.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 90, 740, 130));
 
-        lblItemsTitle2.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        lblItemsTitle2.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
         lblItemsTitle2.setForeground(new java.awt.Color(25, 44, 69));
         lblItemsTitle2.setText("Order Items");
-        pnlItems.add(lblItemsTitle2, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 15, 80, 22));
+        pnlItems.add(lblItemsTitle2, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 15, 120, 22));
 
         btnAddItem.setBackground(new java.awt.Color(229, 182, 83));
         btnAddItem.setFont(new java.awt.Font("Arial", 1, 11)); // NOI18N
@@ -412,13 +451,13 @@ public class CDOFrame extends javax.swing.JFrame {
         pnlAssignRider.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(214, 168, 75), 4, true));
         pnlAssignRider.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblAssignRider.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        lblAssignRider.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblAssignRider.setForeground(new java.awt.Color(25, 44, 69));
         lblAssignRider.setText("Assign Delivery Rider");
         lblAssignRider.setPreferredSize(new java.awt.Dimension(300, 22));
-        pnlAssignRider.add(lblAssignRider, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 15, 150, 22));
+        pnlAssignRider.add(lblAssignRider, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 15, 210, 22));
 
-        tblRiders.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        tblRiders.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         tblRiders.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
@@ -449,23 +488,23 @@ public class CDOFrame extends javax.swing.JFrame {
                 btnSelectRiderActionPerformed(evt);
             }
         });
-        pnlAssignRider.add(btnSelectRider, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 10, 130, 30));
+        pnlAssignRider.add(btnSelectRider, new org.netbeans.lib.awtextra.AbsoluteConstraints(630, 10, 130, 30));
 
         pnlMain.add(pnlAssignRider, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 501, 780, 210));
 
         pnlSummary.setBackground(java.awt.Color.white);
         pnlSummary.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(214, 168, 75), 4, true));
 
-        lblTotalItemsText.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        lblTotalItemsText.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         lblTotalItemsText.setForeground(new java.awt.Color(25, 44, 69));
         lblTotalItemsText.setText("Total Items");
 
-        lblTotalItems.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblTotalItems.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         lblTotalItems.setForeground(new java.awt.Color(25, 44, 69));
         lblTotalItems.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblTotalItems.setText("0");
 
-        lblShippingFeeText.setFont(new java.awt.Font("Arial", 0, 13)); // NOI18N
+        lblShippingFeeText.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         lblShippingFeeText.setForeground(new java.awt.Color(25, 44, 69));
         lblShippingFeeText.setText("Delivery Fee:");
 
@@ -474,17 +513,18 @@ public class CDOFrame extends javax.swing.JFrame {
         lblTotalAmount.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblTotalAmount.setText("₱0.00");
 
-        lblTotalAmountText.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
+        lblTotalAmountText.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
         lblTotalAmountText.setForeground(new java.awt.Color(25, 44, 69));
         lblTotalAmountText.setText("TOTAL AMOUNT");
 
-        lblShippingFee1.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
+        lblShippingFee1.setFont(new java.awt.Font("Arial", 0, 15)); // NOI18N
         lblShippingFee1.setForeground(new java.awt.Color(25, 44, 69));
         lblShippingFee1.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         lblShippingFee1.setText("₱50.00");
 
-        lblOrderSummaryTitle.setFont(new java.awt.Font("Arial", 1, 20)); // NOI18N
+        lblOrderSummaryTitle.setFont(new java.awt.Font("Arial", 1, 25)); // NOI18N
         lblOrderSummaryTitle.setForeground(new java.awt.Color(25, 44, 69));
+        lblOrderSummaryTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblOrderSummaryTitle.setText("ORDER SUMMARY");
 
         btnCreateOrder.setBackground(new java.awt.Color(229, 182, 83));
@@ -509,58 +549,104 @@ public class CDOFrame extends javax.swing.JFrame {
             }
         });
 
+        lblProduct1.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        lblProduct1.setForeground(new java.awt.Color(16, 36, 58));
+        lblProduct1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblProduct1.setText("No Selected Product yet");
+
+        lblProduct2.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        lblProduct2.setForeground(new java.awt.Color(16, 36, 58));
+        lblProduct2.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblProduct2.setText("No Selected Product yet");
+
+        lblProduct3.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        lblProduct3.setForeground(new java.awt.Color(16, 36, 58));
+        lblProduct3.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblProduct3.setText("No Selected Product yet");
+
+        lblProduct4.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        lblProduct4.setForeground(new java.awt.Color(16, 36, 58));
+        lblProduct4.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblProduct4.setText("No Selected Product yet");
+
+        lblProduct5.setFont(new java.awt.Font("Arial", 0, 11)); // NOI18N
+        lblProduct5.setForeground(new java.awt.Color(16, 36, 58));
+        lblProduct5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblProduct5.setText("No Selected Product yet");
+
         javax.swing.GroupLayout pnlSummaryLayout = new javax.swing.GroupLayout(pnlSummary);
         pnlSummary.setLayout(pnlSummaryLayout);
         pnlSummaryLayout.setHorizontalGroup(
             pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlSummaryLayout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(lblOrderSummaryTitle)
-                .addGap(37, 37, 37))
             .addGroup(pnlSummaryLayout.createSequentialGroup()
-                .addGap(29, 29, 29)
                 .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTotalItemsText, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblShippingFeeText, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblTotalAmountText, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblTotalItems, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblShippingFee1, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblTotalAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(17, 17, 17))
-            .addGroup(pnlSummaryLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnCreateOrder, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnCreateOrder1, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(pnlSummaryLayout.createSequentialGroup()
+                        .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlSummaryLayout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(btnCreateOrder, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(pnlSummaryLayout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblTotalItemsText, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblShippingFeeText, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(pnlSummaryLayout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(btnCreateOrder1, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(pnlSummaryLayout.createSequentialGroup()
+                                .addGap(35, 35, 35)
+                                .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(lblTotalItems, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblTotalAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblShippingFee1, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                    .addGroup(pnlSummaryLayout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(lblTotalAmountText, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblProduct1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblProduct2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblProduct3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblProduct4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(lblProduct5, javax.swing.GroupLayout.DEFAULT_SIZE, 230, Short.MAX_VALUE)
+                            .addComponent(lblOrderSummaryTitle, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addGap(35, 35, Short.MAX_VALUE))
         );
         pnlSummaryLayout.setVerticalGroup(
             pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(pnlSummaryLayout.createSequentialGroup()
-                .addGap(45, 45, 45)
+                .addGap(28, 28, 28)
                 .addComponent(lblOrderSummaryTitle)
-                .addGap(35, 35, 35)
+                .addGap(18, 18, 18)
+                .addComponent(lblProduct1)
+                .addGap(18, 18, 18)
+                .addComponent(lblProduct2)
+                .addGap(18, 18, 18)
+                .addComponent(lblProduct3)
+                .addGap(18, 18, 18)
+                .addComponent(lblProduct4)
+                .addGap(18, 18, 18)
+                .addComponent(lblProduct5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 50, Short.MAX_VALUE)
                 .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblTotalItemsText, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblTotalItems, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(18, 18, 18)
                 .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblShippingFeeText, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblShippingFee1, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(46, 46, 46)
-                .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(18, 18, 18)
+                .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblTotalAmountText, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(lblTotalAmount, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(pnlSummaryLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnCreateOrder, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCreateOrder1, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(37, Short.MAX_VALUE))
+                .addGap(18, 18, 18))
         );
 
-        pnlMain.add(pnlSummary, new org.netbeans.lib.awtextra.AbsoluteConstraints(822, 255, 270, 330));
+        pnlMain.add(pnlSummary, new org.netbeans.lib.awtextra.AbsoluteConstraints(820, 255, 270, 455));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -581,21 +667,15 @@ public class CDOFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void ridermanagementbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ridermanagementbuttonActionPerformed
-        RiderFrame rider = new RiderFrame();
-        rider.setVisible(true);
-        this.dispose();
+        ConnectFrames.showPage("Rider");
     }//GEN-LAST:event_ridermanagementbuttonActionPerformed
 
     private void logoutbuttonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutbuttonActionPerformed
-        Login login = new Login();
-        login.setVisible(true);
-        this.dispose();
+        ConnectFrames.showPage("Login");
     }//GEN-LAST:event_logoutbuttonActionPerformed
 
     private void foodmanagementbutton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_foodmanagementbutton2ActionPerformed
-        FoodManagement food = new FoodManagement();
-        food.setVisible(true);
-        this.dispose();
+        ConnectFrames.showPage("Food");
     }//GEN-LAST:event_foodmanagementbutton2ActionPerformed
 
     private void btnCreateDeliveryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCreateDeliveryActionPerformed
@@ -603,9 +683,7 @@ public class CDOFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnCreateDeliveryActionPerformed
 
     private void deliveryrecordsbutton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deliveryrecordsbutton1ActionPerformed
-        DeliveryRecords records = new DeliveryRecords();
-        records.setVisible(true);
-        this.dispose();
+        ConnectFrames.showPage("Records");
     }//GEN-LAST:event_deliveryrecordsbutton1ActionPerformed
 
     private void cmbProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbProductActionPerformed
@@ -685,10 +763,16 @@ public class CDOFrame extends javax.swing.JFrame {
     private javax.swing.JLabel lblContactNum1;
     private javax.swing.JLabel lblCustomerName1;
     private javax.swing.JLabel lblCustomerTitle;
+    private javax.swing.JLabel lblDateTime;
     private javax.swing.JLabel lblDesc;
     private javax.swing.JLabel lblItemsTitle2;
     private javax.swing.JLabel lblOrderSummaryTitle;
     private javax.swing.JLabel lblProduct;
+    private javax.swing.JLabel lblProduct1;
+    private javax.swing.JLabel lblProduct2;
+    private javax.swing.JLabel lblProduct3;
+    private javax.swing.JLabel lblProduct4;
+    private javax.swing.JLabel lblProduct5;
     private javax.swing.JLabel lblQuantity;
     private javax.swing.JLabel lblShippingFee1;
     private javax.swing.JLabel lblShippingFeeText;
