@@ -131,8 +131,8 @@ public class DeliveryRecordMain {
 
     //sets the choices for the status dropdown beside the table
     private void setupStatusChoices() {
-        btnStartDate.setText("dd-MM-yyyy");
-        btnEndDate.setText("dd-MM-yyyy");
+        btnStartDate.setText("MM-dd-yyyy");
+        btnEndDate.setText("MM-dd-yyyy");
 
         cbChangeStatus.removeAllItems();
         cbChangeStatus.addItem("Preparing");
@@ -236,8 +236,8 @@ public class DeliveryRecordMain {
     //converts the saved date and time into the required display format.
     private String formatDateTimeForDisplay(String dateTime) {
         try {
-            LocalDateTime date = LocalDateTime.parse(dateTime, DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
-            return date.format(DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm:ss"));
+            LocalDateTime date = LocalDateTime.parse(dateTime, DateTimeFormatter.ofPattern("MM-dd-yyyy HH:mm:ss"));
+            return date.format(DateTimeFormatter.ofPattern("MM-dd-yyyy HH:mm:ss"));
 
         } catch (DateTimeParseException e) {
             return dateTime;
@@ -483,7 +483,7 @@ public class DeliveryRecordMain {
     //checks whether the order date is inside the selected date range
     private boolean isWithinDateRange(String dateTime) {
         try {
-            LocalDate orderDate = LocalDateTime.parse(dateTime, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
+            LocalDate orderDate = LocalDateTime.parse(dateTime, DateTimeFormatter.ofPattern("yyyy-dd-MM HH:mm:ss")
             ).toLocalDate();
 
             if (startDate != null && orderDate.isBefore(startDate)) {
@@ -509,41 +509,41 @@ public class DeliveryRecordMain {
 
     //asks the user to enter the start date using yyyy-MM-dd
     private void chooseStartDate() {
-        String value = JOptionPane.showInputDialog(null, "Enter start date (dd-MM-yyyy):");
+        String value = JOptionPane.showInputDialog(null, "Enter start date (MM-dd-yyyy):");
 
         if (value == null || value.trim().isEmpty()) {
             return;
         }
 
         try {
-            startDate = LocalDate.parse(value.trim(), DateTimeFormatter.ofPattern("dd-MM-yyyy"));
-            btnStartDate.setText(startDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
+            startDate = LocalDate.parse(value.trim(), DateTimeFormatter.ofPattern("MM-dd-yyyy"));
+            btnStartDate.setText(startDate.format(DateTimeFormatter.ofPattern("MM-dd-yyyy")));
             filterRecords();
         } catch (DateTimeParseException e) {
-            JOptionPane.showMessageDialog(null, "Invalid date. Please use dd-MM-yyyy, for example 2026-12-08.");
+            JOptionPane.showMessageDialog(null, "Invalid date. Please use MM-dd-yyyy, for example 2026-12-08.");
         }
     }
 
     //asks the user to enter the end date using yyyy-MM-dd
     private void chooseEndDate() {
-        String value = JOptionPane.showInputDialog(null, "Enter end date (dd-MM-yyyy):");
+        String value = JOptionPane.showInputDialog(null, "Enter end date (MM-dd-yyyy):");
 
         if (value == null || value.trim().isEmpty()) {
             return;
         }
 
         try {
-            endDate = LocalDate.parse(value.trim(), DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+            endDate = LocalDate.parse(value.trim(), DateTimeFormatter.ofPattern("MM-dd-yyyy"));
 
             if (startDate != null && endDate.isBefore(startDate)) {
                 JOptionPane.showMessageDialog(null, "End date cannot be earlier than start date.");
                 return;
             }
 
-            btnEndDate.setText(endDate.format(DateTimeFormatter.ofPattern("dd-MM-yyyy")));
+            btnEndDate.setText(endDate.format(DateTimeFormatter.ofPattern("MM-dd-yyyy")));
             filterRecords();
         } catch (DateTimeParseException e) {
-            JOptionPane.showMessageDialog(null, "Invalid date. Please use dd-MM-yyyy, for example 2026-12-08.");
+            JOptionPane.showMessageDialog(null, "Invalid date. Please use MM-dd-yyyy, for example 2026-12-08.");
         }
     }
 
@@ -556,8 +556,8 @@ public class DeliveryRecordMain {
         startDate = null;
         endDate = null;
 
-        btnStartDate.setText("dd-MM-yyyy");
-        btnEndDate.setText("dd-MM-yyyy");
+        btnStartDate.setText("MM-dd-yyyy");
+        btnEndDate.setText("MM-dd-yyyy");
 
         filterRecords();
     }
@@ -585,8 +585,8 @@ public class DeliveryRecordMain {
                 delivered++;
                 totalSales += order.totalAmount;
                 
-//            }else if (order.status.equalsIgnoreCase("Cancelled")) {
-//                cancelled++;
+           }else if (order.status.equalsIgnoreCase("Cancelled")) {
+               cancelled++;
             }
         }
 
